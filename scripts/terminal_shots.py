@@ -57,6 +57,7 @@ CODE = {
     "code_vision": ("assistant.vision", "ask_about_image"),
     "code_batch": ("assistant.batch", "process_file"),
     "code_chat": ("assistant.chat", "FileChat"),
+    "code_talk": ("assistant.cli.single", "talk"),
 }
 
 

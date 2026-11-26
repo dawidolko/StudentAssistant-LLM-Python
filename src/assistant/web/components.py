@@ -20,9 +20,14 @@ def private_folder(output_dir: Path) -> Path:
     return folder
 
 
+def short_name(model: str) -> str:
+    name = model.split("/")[-1]
+    return name.replace("-Instruct-GGUF", "").split(":Q")[0]
+
+
 def header(models: list[tuple[str, str]], missing: list[str] | None, paragraphs: int) -> str:
     chips = "".join(
-        f'<span class="chip model"><small>{both(f"role.{role}")}</small>{escape(name.split("/")[-1])}</span>'
+        f'<span class="chip model"><small>{both(f"role.{role}")}</small>{escape(short_name(name))}</span>'
         for role, name in models
     )
     if missing is None:
@@ -41,9 +46,11 @@ def header(models: list[tuple[str, str]], missing: list[str] | None, paragraphs:
 def answer_card(answer: Answer, knowledge: KnowledgeBase | None = None) -> str:
     if answer.mode == "rag":
         kind, badge = ("rag", "card.rag") if answer.supported else ("withheld", "card.withheld")
+    elif answer.mode == "image":
+        kind, badge = "image", "card.image"
     else:
         kind, badge = "plain", "card.plain"
-    model = answer.model.split("/")[-1]
+    model = " + ".join(short_name(part.strip()) for part in answer.model.split("+"))
     parts = [
         f'<div class="answer {kind}"><div class="answer-head"><span class="badge">{both(badge)}</span>'
         f'<span class="meta">{escape(model)} · {escape(answer.mode)} · {answer.latency_s:.1f} s</span></div>',
