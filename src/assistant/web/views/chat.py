@@ -1,5 +1,5 @@
 """
-Chat tab: load text files, ask about them with streamed answers that cite the file, and save the report, the chart
+Chat view: load text files, ask about them with streamed answers that cite the file, and save the report, the chart
 and the chat log.
 """
 
@@ -10,7 +10,7 @@ import gradio as gr
 from assistant.chat import FileChat
 from assistant.config import ROOT
 from assistant.service import Assistant
-from assistant.web.components import private_folder
+from assistant.web.components import private_folder, view_head
 from assistant.web.i18n import DEFAULT, Translator, both, both_plain, hint, text
 
 QUESTIONS = [
@@ -47,7 +47,8 @@ def build(assistant: Assistant, t: Translator) -> None:
         return gr.update(value=[str(path) for path in paths], visible=True)
 
     samples = sorted(str(p) for p in (ROOT / "data" / "documents").iterdir() if p.suffix in (".txt", ".md"))
-    with t.bind(gr.Tab(text(DEFAULT, "tab.chat")), "tab.chat"):
+    with gr.Column(elem_id="view-chat", elem_classes=["view"]):
+        gr.HTML(view_head("tab.chat", "lead.chat"))
         session = gr.State(None)
         with gr.Row():
             with gr.Column(scale=1):

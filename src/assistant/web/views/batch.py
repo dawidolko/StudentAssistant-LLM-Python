@@ -1,5 +1,5 @@
 """
-Batch tab: upload text files, get a summary and a translation of each, a table and the files to download.
+Batch view: upload text files, get a summary and a translation of each, a table and the files to download.
 """
 
 import shutil
@@ -10,7 +10,7 @@ import gradio as gr
 from assistant.batch import process_folder
 from assistant.config import ROOT
 from assistant.service import Assistant
-from assistant.web.components import private_folder, tiles
+from assistant.web.components import private_folder, tiles, view_head
 from assistant.web.i18n import DEFAULT, Translator, both_plain, hint, text
 
 COLUMNS = ["file", "language", "words", "summary", "seconds"]
@@ -40,7 +40,8 @@ def build(assistant: Assistant, t: Translator) -> None:
         )
 
     samples = sorted(str(p) for p in (ROOT / "data" / "documents").iterdir() if p.suffix in (".txt", ".md"))
-    with t.bind(gr.Tab(text(DEFAULT, "tab.batch")), "tab.batch"):
+    with gr.Column(elem_id="view-batch", elem_classes=["view"]):
+        gr.HTML(view_head("tab.batch", "lead.batch"))
         with gr.Row(equal_height=False):
             with gr.Column(scale=1, min_width=300):
                 upload = t.bind(

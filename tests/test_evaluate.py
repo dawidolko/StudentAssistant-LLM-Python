@@ -6,7 +6,7 @@ import pandas as pd
 
 from assistant.evaluate import declines, has_facts, score
 from assistant.schema import Answer
-from assistant.web.components import answer_card, private_folder
+from assistant.web.components import answer_card, private_folder, reply_html
 
 
 def test_facts_survive_number_and_currency_formats():
@@ -71,6 +71,21 @@ def test_answer_card_escapes_model_text(knowledge):
     )
     html = answer_card(answer, knowledge)
     assert "<script>" not in html and "&lt;script&gt;" in html and "§3.2 Terminy egzaminów" in html
+
+
+def test_reply_turns_citations_into_numbered_footnotes(knowledge):
+    answer = Answer(
+        question="q",
+        text="Sesja trwa do 2 marca [§3.2]. <b>x</b>",
+        mode="rag",
+        model="m",
+        latency_s=1.0,
+        sources=["§3.2"],
+        retrieved=["§3.2"],
+    )
+    html = reply_html(answer, knowledge)
+    assert '<sup class="fn">1</sup>' in html and "[§3.2]" not in html
+    assert "<b>x</b>" not in html and "§3.2 Terminy egzaminów" in html
 
 
 def test_every_web_request_gets_its_own_folder(tmp_path):

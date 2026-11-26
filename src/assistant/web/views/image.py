@@ -1,5 +1,5 @@
 """
-Image tab: a photo or scan of a notice, a timetable or a poster, read by the vision model, and a question about it.
+Image view: a photo or scan of a notice, a timetable or a poster, read by the vision model, and a question about it.
 """
 
 from pathlib import Path
@@ -8,7 +8,7 @@ import gradio as gr
 
 from assistant.config import ROOT
 from assistant.service import Assistant
-from assistant.web.components import answer_card
+from assistant.web.components import answer_card, view_head
 from assistant.web.i18n import DEFAULT, Translator, both_plain, hint, text
 
 
@@ -21,7 +21,8 @@ def build(assistant: Assistant, t: Translator) -> None:
         return answer_card(assistant.image(Path(path), question))
 
     images = sorted(str(path) for path in (ROOT / "data" / "images").glob("*.png"))
-    with t.bind(gr.Tab(text(DEFAULT, "tab.image")), "tab.image"):
+    with gr.Column(elem_id="view-image", elem_classes=["view"]):
+        gr.HTML(view_head("tab.image", "lead.image"))
         with gr.Row():
             with gr.Column():
                 image = t.bind(gr.Image(type="filepath", label=text(DEFAULT, "image"), height=320), "image")
@@ -33,5 +34,5 @@ def build(assistant: Assistant, t: Translator) -> None:
                 )
                 if images:
                     gr.Examples(images, inputs=image, label="Przykłady · Examples", examples_per_page=6)
-            result = gr.HTML(hint("answer.hint"))
+            result = gr.HTML(hint("image.hint"))
         button.click(respond, [image, question], result)

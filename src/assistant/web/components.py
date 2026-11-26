@@ -1,10 +1,12 @@
 """
-HTML pieces shared by the tabs: the header, the answer card with its cited paragraphs, the statistics tiles and the
-paragraph list. Their own labels carry both interface languages (see i18n.py). All text that comes from a model, a
-file or a user is escaped. Files a visitor downloads go to a fresh random folder per request, so two people using
-the app at once never see or overwrite each other's results.
+HTML pieces shared by the views: the top bar with the crest, the view headings, the chat reply of the Ask view
+(citations become numbered footnotes, the paragraphs fold under "Sources"), the answer card of the Image view, the
+statistics tiles and the paragraph list. Their own labels carry both interface languages (see i18n.py). All text that
+comes from a model, a file or a user is escaped. Files a visitor downloads go to a fresh random folder per request, so
+two people using the app at once never see or overwrite each other's results.
 """
 
+import re
 from html import escape
 from pathlib import Path
 from uuid import uuid4
@@ -25,22 +27,71 @@ def short_name(model: str) -> str:
     return name.replace("-Instruct-GGUF", "").split(":Q")[0]
 
 
-def header(models: list[tuple[str, str]], missing: list[str] | None, paragraphs: int) -> str:
-    chips = "".join(
-        f'<span class="chip model"><small>{both(f"role.{role}")}</small>{escape(short_name(name))}</span>'
-        for role, name in models
-    )
+CREST = (
+    '<svg class="crest" viewBox="0 0 40 46" width="30" height="35" aria-hidden="true">'
+    '<path d="M20 2 37 8v14c0 11-8 19-17 22C11 41 3 33 3 22V8Z" fill="#1e3a5f" stroke="#d4a13a" stroke-width="2"/>'
+    '<path d="M10.5 17c4-2 7.5-1.5 9.5.5 2-2 5.5-2.5 9.5-.5v12c-4-1.5-7.5-1-9.5 1-2-2-5.5-2.5-9.5-1Z" fill="#f7f5ef"/>'
+    '<path d="M20 17.5V30" stroke="#1e3a5f" stroke-width="1.2"/><circle cx="20" cy="10.5" r="1.8" fill="#d4a13a"/>'
+    "</svg>"
+)
+
+FOOTNOTE = re.compile(r"\[(§[\d.]+(?:\s*,\s*§?[\d.]+)*)\]")
+
+
+def topbar(models: list[tuple[str, str]], missing: list[str] | None, paragraphs: int) -> str:
+    names = " · ".join(escape(short_name(name)) for _, name in models)
     if missing is None:
-        status = f'<span class="status down">{both("hero.down")}</span>'
+        status = f'<span class="dot down"></span>{both("status.down")}'
     elif missing:
-        status = f'<span class="status warn">{both("hero.missing")}: {escape(", ".join(missing))}</span>'
+        status = f'<span class="dot warn"></span>{both("status.missing")}: {escape(", ".join(missing))}'
     else:
-        status = f'<span class="status up">{both("hero.up")}</span>'
+        status = f'<span class="dot up"></span>{both("status.up")}'
     return (
-        f'<div class="hero"><div class="hero-text"><h1>Student Assistant</h1>'
-        f"<p>{both('hero.text', paragraphs=paragraphs)}</p></div>"
-        f'<div class="hero-side">{status}<div class="chips">{chips}</div></div></div>'
+        f'<div class="topbar">{CREST}<div class="brand"><span class="brand-name">Akademia Przykładowa</span>'
+        f'<span class="brand-sep">·</span><span class="brand-sub">{both("brand")}</span></div>'
+        f'<p class="status-quiet">{status}<span class="sep">|</span>{names}<span class="sep">|</span>'
+        f"{both('status.paragraphs', paragraphs=paragraphs)}</p></div>"
     )
+
+
+def view_head(title: str, lead: str, **values) -> str:
+    return f'<div class="view-head"><h2>{both(title)}</h2><p>{both(lead, **values)}</p></div>'
+
+
+def reply_html(answer: Answer, knowledge: KnowledgeBase) -> str:
+    if answer.mode == "rag":
+        kind, tag = ("rag", "card.rag") if answer.supported else ("withheld", "card.withheld")
+    else:
+        kind, tag = "plain", "card.plain"
+    cited = [source for source in answer.sources if source in knowledge]
+    numbers = {source: index for index, source in enumerate(cited, start=1)}
+
+    def footnote(match: re.Match) -> str:
+        ids = ["§" + part.strip().lstrip("§") for part in match.group(1).split(",")]
+        marks = [f'<sup class="fn">{numbers[item]}</sup>' for item in ids if item in numbers]
+        return "".join(marks) if len(marks) == len(ids) else match.group(0)
+
+    body = FOOTNOTE.sub(footnote, escape(answer.text)).replace("\n", "<br>")
+    parts = [f'<div class="reply {kind}"><p class="reply-text">{body}</p>']
+    if cited:
+        items = "".join(
+            f"<li><b>{escape(item)} {escape(knowledge.get(item).title)}</b> <small>{escape(knowledge.get(item).source)}"
+            f"</small><span>{escape(knowledge.get(item).text)}</span></li>"
+            for item in cited
+        )
+        parts.append(
+            f'<details class="sources"><summary>{both("card.sources")} ({len(cited)})</summary><ol>{items}</ol>'
+            "</details>"
+        )
+    if answer.note:
+        parts.append(f'<p class="reply-note">{escape(answer.note)}</p>')
+    model = " + ".join(short_name(part.strip()) for part in answer.model.split("+"))
+    found = ", ".join(escape(item) for item in answer.retrieved)
+    meta = f"{escape(model)} · {answer.latency_s:.1f} s"
+    if found:
+        meta += f" · {both('card.retrieved')}: {found}"
+    parts.append(f'<p class="reply-meta"><span class="tag">{both(tag)}</span>{meta}</p></div>')
+    return "".join(parts)
 
 
 def answer_card(answer: Answer, knowledge: KnowledgeBase | None = None) -> str:

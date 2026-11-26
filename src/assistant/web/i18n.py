@@ -1,7 +1,7 @@
 """
 Interface language of the web app, English or Polish. Gradio components register with the Translator together with
 the property that holds their text, and the PL and EN buttons return one update per component. Text inside HTML
-(the header, hints, card labels) carries both languages and CSS shows the one named by the class on <body>, so
+(the top bar, hints, card labels) carries both languages and CSS shows the one named by the class on <body>, so
 switching never clears an answer already on the screen. Only the interface changes: the documents and the model's
 answers stay as they are.
 """
@@ -21,20 +21,30 @@ TEXT = {
         "tab.chat": "Chat about files",
         "tab.knowledge": "Documents (RAG)",
         "tab.evaluation": "Evaluation",
-        "hero.text": "A student assistant of the fictional Akademia Przykładowa: answers that cite the university "
-        "documents ({paragraphs} paragraphs), questions about photos, summaries, translations and a chat about files.",
-        "hero.up": "Ollama connected",
-        "hero.down": "Ollama unreachable",
-        "hero.missing": "missing",
-        "role.chat": "chat",
-        "role.vision": "vision",
-        "role.embed": "search",
+        "brand": "Student assistant",
+        "nav.sections": "Sections",
+        "nav.interface": "Interface",
+        "lead.ask": "Questions about the studies answered from the documents of the university. Every answer "
+        "cites the paragraph it comes from; when no paragraph supports it, the assistant says so.",
+        "lead.image": "A photo or scan of a notice, a timetable or a poster: the vision model reads the text and "
+        "Bielik answers the question.",
+        "lead.batch": "A summary and a Polish-English translation of every uploaded file, with a table and the "
+        "files to download.",
+        "lead.chat": "Load notes or announcements and talk about them. Answers name the file they come from.",
+        "lead.knowledge": "The {paragraphs} paragraphs the answers are built from, and the three retrievers that "
+        "find them.",
+        "lead.evaluation": "Results of the last <code>assistant evaluate</code> run: 32 labelled questions, "
+        "with and without RAG.",
+        "status.up": "Ollama connected",
+        "status.down": "Ollama unreachable",
+        "status.missing": "missing",
+        "status.paragraphs": "{paragraphs} paragraphs",
         "theme": "Light / dark",
         "question": "Question",
         "question.placeholder": "Ask about the studies, grants, the dean's office or the dormitory",
         "mode": "Mode",
         "ask": "Ask",
-        "answer.hint": "The answer appears here, with the paragraphs of the documents it is based on.",
+        "answer.hint": "Ask a question. The answer comes with numbered footnotes to the paragraphs it is based on.",
         "card.rag": "From the documents",
         "card.withheld": "Not in the documents",
         "card.plain": "Model only",
@@ -42,9 +52,12 @@ TEXT = {
         "card.read": "Read from the image",
         "card.cited": "Cited",
         "card.retrieved": "Retrieved",
+        "card.sources": "Sources",
+        "ask.send": "Send",
         "image": "Photo or scan",
         "image.question": "Question about the image",
         "image.button": "Read and answer",
+        "image.hint": "The text read from the image and the answer to the question appear here.",
         "batch.folder": "Text files (.txt, .md)",
         "batch.summarise": "Summaries",
         "batch.translate": "Translations PL <-> EN",
@@ -82,20 +95,29 @@ TEXT = {
         "tab.chat": "Rozmowa o plikach",
         "tab.knowledge": "Dokumenty (RAG)",
         "tab.evaluation": "Ewaluacja",
-        "hero.text": "Asystent studenta fikcyjnej Akademii Przykładowej: odpowiedzi z cytatem z dokumentów uczelni "
-        "({paragraphs} paragrafów), pytania o zdjęcia, streszczenia, tłumaczenia i rozmowa o plikach.",
-        "hero.up": "Ollama połączona",
-        "hero.down": "Brak połączenia z Ollamą",
-        "hero.missing": "brakuje",
-        "role.chat": "czat",
-        "role.vision": "obraz",
-        "role.embed": "wyszukiwanie",
+        "brand": "Asystent studenta",
+        "nav.sections": "Działy",
+        "nav.interface": "Interfejs",
+        "lead.ask": "Pytania o studia z odpowiedzią z dokumentów uczelni. Każda odpowiedź podaje paragraf, z "
+        "którego pochodzi; gdy żaden jej nie potwierdza, asystent mówi to wprost.",
+        "lead.image": "Zdjęcie albo skan ogłoszenia, planu zajęć lub plakatu: model wizyjny odczytuje tekst, a "
+        "Bielik odpowiada na pytanie.",
+        "lead.batch": "Streszczenie i tłumaczenie polsko-angielskie każdego dodanego pliku, z tabelą i plikami do "
+        "pobrania.",
+        "lead.chat": "Wczytaj notatki albo ogłoszenia i rozmawiaj o nich. Odpowiedzi podają plik, z którego pochodzą.",
+        "lead.knowledge": "{paragraphs} paragrafów, z których powstają odpowiedzi, i trzy wyszukiwarki, które je "
+        "znajdują.",
+        "lead.evaluation": "Wyniki ostatniego <code>assistant evaluate</code>: 32 opisane pytania, z RAG i bez niego.",
+        "status.up": "Ollama połączona",
+        "status.down": "Brak połączenia z Ollamą",
+        "status.missing": "brakuje",
+        "status.paragraphs": "{paragraphs} paragrafów",
         "theme": "Dzień / noc",
         "question": "Pytanie",
         "question.placeholder": "Zapytaj o studia, stypendia, dziekanat albo akademik",
         "mode": "Tryb",
         "ask": "Zapytaj",
-        "answer.hint": "Tu pojawi się odpowiedź razem z paragrafami dokumentów, na których się opiera.",
+        "answer.hint": "Zadaj pytanie. Odpowiedź dostanie numerowane przypisy do paragrafów, na których się opiera.",
         "card.rag": "Z dokumentów",
         "card.withheld": "Brak w dokumentach",
         "card.plain": "Sam model",
@@ -103,9 +125,12 @@ TEXT = {
         "card.read": "Odczytano z obrazu",
         "card.cited": "Cytowane",
         "card.retrieved": "Znalezione",
+        "card.sources": "Źródła",
+        "ask.send": "Wyślij",
         "image": "Zdjęcie albo skan",
         "image.question": "Pytanie o obraz",
         "image.button": "Odczytaj i odpowiedz",
+        "image.hint": "Tu pojawi się tekst odczytany z obrazu i odpowiedź na pytanie.",
         "batch.folder": "Pliki tekstowe (.txt, .md)",
         "batch.summarise": "Streszczenia",
         "batch.translate": "Tłumaczenia PL <-> EN",

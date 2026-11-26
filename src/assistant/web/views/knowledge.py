@@ -1,12 +1,12 @@
 """
-Documents tab: search the paragraphs with the three retrievers and read every paragraph of the knowledge base.
+Documents view: search the paragraphs with the three retrievers and read every paragraph of the knowledge base.
 """
 
 import gradio as gr
 
 from assistant.retrieval import METHODS
 from assistant.service import Assistant
-from assistant.web.components import paragraphs_html
+from assistant.web.components import paragraphs_html, view_head
 from assistant.web.i18n import DEFAULT, Translator, both_plain, text
 
 
@@ -16,7 +16,8 @@ def build(assistant: Assistant, t: Translator) -> None:
             raise gr.Error(both_plain("error.query"))
         return paragraphs_html(assistant.retriever.search(query, top_k=int(top_k), method=method))
 
-    with t.bind(gr.Tab(text(DEFAULT, "tab.knowledge")), "tab.knowledge"):
+    with gr.Column(elem_id="view-knowledge", elem_classes=["view"]):
+        gr.HTML(view_head("tab.knowledge", "lead.knowledge", paragraphs=len(assistant.knowledge)))
         with gr.Row():
             with gr.Column():
                 query = t.bind(
