@@ -1,0 +1,93 @@
+/*
+ * Styles of the web app on top of the Gradio Soft theme: the header, the answer card (green when the documents
+ * support the answer, amber when it was withheld), cited paragraphs, statistics tiles and the paragraph list.
+ * Colours use Gradio's variables or translucent tones, so the page reads well in the light and the dark theme.
+ */
+
+.hero {
+  display: flex; justify-content: space-between; align-items: center; gap: 24px; flex-wrap: wrap;
+  padding: 26px 30px; border-radius: 18px; color: #fff;
+  background: radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.18), transparent 40%),
+    linear-gradient(120deg, #064e3b 0%, #047857 50%, #0e7490 100%);
+  box-shadow: 0 12px 30px rgba(4, 120, 87, 0.25);
+}
+.hero h1 { margin: 0 0 6px; font-size: 2rem; letter-spacing: -0.02em; color: #fff !important; }
+.hero p { margin: 0; max-width: 640px; line-height: 1.5; color: rgba(255, 255, 255, 0.9) !important; }
+.hero-side { display: flex; flex-direction: column; align-items: flex-end; gap: 10px; }
+.hero .chip.model { background: rgba(255, 255, 255, 0.14); color: #fff; border: 1px solid rgba(255, 255, 255, 0.25); }
+.hero .chip.model small { opacity: 0.75; margin-right: 6px; text-transform: uppercase; font-size: 0.68em; }
+.status { padding: 4px 12px; border-radius: 999px; font-size: 0.85em; font-weight: 600; }
+.status::before { content: "●"; margin-right: 6px; }
+.status.up { background: rgba(34, 197, 94, 0.22); color: #dcfce7; }
+.status.warn { background: rgba(234, 179, 8, 0.25); color: #fef08a; }
+.status.down { background: rgba(239, 68, 68, 0.25); color: #fecaca; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip { display: inline-flex; align-items: center; padding: 3px 11px; border-radius: 999px; font-size: 0.85em; font-weight: 600; }
+.chip.ghost { border: 1px solid var(--border-color-primary); color: var(--body-text-color-subdued); font-weight: 500; }
+.chip.source { background: rgba(5, 150, 105, 0.14); color: #047857; }
+.dark .chip.source { color: #6ee7b7; }
+
+.answer {
+  --tone: #059669;
+  border-radius: 16px; padding: 18px 20px; display: flex; flex-direction: column; gap: 12px;
+  border: 1px solid var(--border-color-primary); border-top: 5px solid var(--tone);
+  background: var(--block-background-fill);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 10px 24px -14px rgba(15, 23, 42, 0.25);
+}
+.answer.withheld { --tone: #d97706; }
+.answer.plain { --tone: #64748b; }
+.answer-head { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
+.answer .badge { padding: 4px 14px; border-radius: 999px; font-weight: 700; font-size: 0.85em; color: #fff; background: var(--tone); }
+.answer .meta { margin-left: auto; font-size: 0.82em; color: var(--body-text-color-subdued); }
+.answer .question { margin: 0; font-weight: 600; color: var(--body-text-color-subdued); }
+.answer .text { margin: 0; font-size: 1.06em; line-height: 1.6; white-space: pre-wrap; }
+.answer .label {
+  display: block; margin-bottom: 4px; font-size: 0.72em; font-weight: 700; letter-spacing: 0.08em;
+  text-transform: uppercase; color: var(--body-text-color-subdued);
+}
+.answer .read, .answer .cited { padding: 12px 14px; border-radius: 12px; background: rgba(100, 116, 139, 0.08); }
+.answer .read p, .answer .cited p { margin: 4px 0 0; font-size: 0.92em; line-height: 1.5; white-space: pre-wrap; }
+.answer .cited { border-left: 4px solid var(--tone); }
+.answer .cited b { color: var(--tone); }
+.answer .retrieved { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+.answer .retrieved .label { margin: 0 6px 0 0; }
+.answer .note { margin: 0; font-size: 0.85em; color: #b45309; }
+.dark .answer { box-shadow: none; }
+.dark .answer .note { color: #fcd34d; }
+
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+.tile {
+  --tone: var(--color-accent);
+  padding: 14px 16px; border-radius: 14px; border: 1px solid var(--border-color-primary);
+  background: var(--block-background-fill); border-bottom: 4px solid var(--tone);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.05), 0 8px 18px -14px rgba(15, 23, 42, 0.22);
+}
+.tile b { display: block; font-size: 1.7em; line-height: 1.1; }
+.tile span { font-size: 0.85em; color: var(--body-text-color-subdued); }
+
+.paragraph { padding: 10px 14px; margin: 0 0 8px; border-radius: 12px; border: 1px solid var(--border-color-primary); background: var(--block-background-fill); }
+.paragraph b { color: var(--color-accent); }
+.paragraph small { color: var(--body-text-color-subdued); }
+.paragraph p { margin: 4px 0 0; font-size: 0.9em; line-height: 1.5; }
+
+.hint {
+  margin: 0; padding: 18px 20px; border-radius: 14px; border: 1px dashed var(--border-color-primary); min-height: 76px;
+  box-sizing: border-box; color: var(--body-text-color); opacity: 0.85; font-size: 0.95em; line-height: 1.5;
+  background: rgba(255, 255, 255, 0.55);
+}
+.dark .hint { background: rgba(255, 255, 255, 0.03); }
+.status-line { margin: 0; font-weight: 600; color: var(--body-text-color); }
+
+.t-en { display: none; }
+body.lang-en .t-en { display: inline !important; }
+body.lang-en .t-pl { display: none !important; }
+.hero .t-en, .hero .t-pl, .hint .t-en, .hint .t-pl { color: inherit !important; }
+
+#toolbar { justify-content: flex-end; gap: 6px; margin-bottom: -6px; }
+#toolbar button { flex: 0 0 auto !important; min-width: 0 !important; width: auto !important; padding: 4px 14px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08); }
+#toolbar .lang.active { background: var(--color-accent); color: #fff; border-color: var(--color-accent); }
+
+#batch-table table, #batch-table td, #batch-table th, #batch-table td * { font-family: var(--font) !important; font-size: 0.92em; }
+button[role="tab"] { font-weight: 500; }
+button[role="tab"][aria-selected="true"] { font-weight: 600; }

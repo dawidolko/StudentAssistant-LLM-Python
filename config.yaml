@@ -1,0 +1,38 @@
+models:
+  chat: hf.co/speakleash/Bielik-11B-v3.0-Instruct-GGUF:Q4_K_M
+  vision: gemma3:4b
+  embed: bge-m3
+
+generation:
+  temperature: 0.2
+  top_p: 0.9
+  top_k: 40
+  num_ctx: 4096
+  num_predict: 400
+  seed: 42
+  repeat_penalty: 1.1
+
+chat:
+  temperature: 0.4
+  top_p: 0.9
+  num_ctx: 8192
+  num_predict: 700
+  seed: 42
+
+batch:
+  temperature: 0.2
+  num_ctx: 4096
+  num_predict: 900
+  seed: 42
+
+retrieval:
+  method: hybrid
+  top_k: 4
+  rrf_k: 60
+  use_embeddings: true
+
+paths:
+  knowledge: data/knowledge
+  questions: data/questions.csv
+  documents: data/documents
+  output: out
