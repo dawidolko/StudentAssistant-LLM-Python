@@ -1,35 +1,64 @@
+% Layout of the report: KOMA-Script scrartcl with TeX Gyre fonts (Pagella text, Heros headings), navy sans-serif
+% headings with amber numbers, a header and footer from scrlayer-scrpage, captions in small sans-serif and
+% screenshots on a paper-coloured panel with a navy rule on the left (see macros.tex).
 \usepackage{iftex}
 \ifPDFTeX
   \usepackage[T1]{fontenc}
   \usepackage[utf8]{inputenc}
-  \usepackage{lmodern}
+  \usepackage{tgpagella}
+  \usepackage{tgheros}
 \else
   \usepackage{fontspec}
+  \setmainfont{texgyrepagella}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic,
+    BoldItalicFont=*-bolditalic]
+  \setsansfont{texgyreheros}[Extension=.otf, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic,
+    BoldItalicFont=*-bolditalic, Scale=0.92]
 \fi
 \usepackage[polish]{babel}
-\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage[a4paper,top=2.6cm,bottom=2.6cm,inner=2.2cm,outer=2.2cm,headsep=0.7cm,footskip=1.2cm]{geometry}
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{booktabs}
 \usepackage{array}
 \usepackage{amsmath}
 \usepackage{tabularx}
-\usepackage{xcolor}
-\usepackage[font=small,labelfont=bf]{caption}
+\usepackage[table]{xcolor}
 \usepackage{enumitem}
 \usepackage{microtype}
-\usepackage{fancyhdr}
+\usepackage{tikz}
+\usepackage[most]{tcolorbox}
+\usepackage[headsepline=0.4pt,footsepline=0.4pt,plainfootsepline]{scrlayer-scrpage}
 \usepackage[hidelinks]{hyperref}
 
+\definecolor{navy}{HTML}{1E3A5F}
+\definecolor{amber}{HTML}{C8902A}
+\definecolor{paper}{HTML}{F7F5EF}
+\definecolor{rule}{HTML}{DDD5C4}
+
 \graphicspath{{img/}}
-\setlist{itemsep=2pt,topsep=4pt}
-\setlength{\parskip}{4pt}
-\setlength{\parindent}{0pt}
+\setlist{itemsep=2pt,topsep=4pt,leftmargin=1.4em}
 \setlength{\emergencystretch}{3em}
 
-\pagestyle{fancy}
-\fancyhf{}
-\lhead{\small Projekt -- Asystent studenta z wykorzystaniem LLM}
-\rhead{\small Piotr Rojek}
-\cfoot{\thepage}
-\setlength{\headheight}{14pt}
+\setkomafont{disposition}{\sffamily\bfseries\color{navy}}
+\setkomafont{section}{\Large}
+\setkomafont{subsection}{\large}
+\renewcommand*{\sectionformat}{\textcolor{amber}{\thesection}\hspace{0.6em}}
+\renewcommand*{\subsectionformat}{\textcolor{amber}{\thesubsection}\hspace{0.5em}}
+\RedeclareSectionCommand[beforeskip=-1.6\baselineskip,afterskip=0.7\baselineskip]{section}
+\RedeclareSectionCommand[beforeskip=-1.1\baselineskip,afterskip=0.4\baselineskip]{subsection}
+
+\setkomafont{caption}{\small\sffamily}
+\setkomafont{captionlabel}{\bfseries\color{navy}}
+\renewcommand*{\captionformat}{\enskip\textcolor{amber}{|}\enskip}
+\setcapindent{0pt}
+
+\setkomafont{pageheadfoot}{\footnotesize\sffamily\color{navy!80}}
+\setkomafont{pagenumber}{\footnotesize\sffamily\bfseries\color{navy}}
+\setkomafont{headsepline}{\color{rule}}
+\setkomafont{footsepline}{\color{rule}}
+\clearpairofpagestyles
+\ihead{Akademia Przykładowa \textcolor{amber}{·} Asystent studenta}
+\ohead{Projekt LLM 2026}
+\ifoot*{Piotr Rojek}
+\ofoot*{\pagemark}
+\pagestyle{scrheadings}

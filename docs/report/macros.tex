@@ -1,8 +1,12 @@
-\newcommand{\zrzut}[2]{%
+% Screenshots sit on a paper-coloured panel with a navy rule on the left, wide images keep the text width and tall
+% ones stop at 78% of the page height. Code and commands in the text use \kod, which may break at hyphens.
+\newcommand{\ekran}[2]{%
   \begin{figure}[H]
     \centering
-    \setlength{\fboxsep}{2pt}%
-    \fcolorbox{black!25}{white}{\includegraphics[width=\dimexpr\linewidth-6pt\relax,height=0.8\textheight,keepaspectratio]{#1}}
+    \begin{tcolorbox}[enhanced, colback=paper, colframe=navy, boxrule=0pt, leftrule=2.5pt, arc=0pt,
+      left=5pt, right=5pt, top=5pt, bottom=5pt, halign=center]
+      \includegraphics[width=\linewidth,height=0.78\textheight,keepaspectratio]{#1}
+    \end{tcolorbox}
     \caption{#2}
     \label{fig:#1}
   \end{figure}}

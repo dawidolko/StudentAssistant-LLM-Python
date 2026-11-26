@@ -41,9 +41,9 @@ Bielik nie jest w oficjalnej bibliotece Ollamy, ale Ollama pobiera modele GGUF p
 \kod{hf.co/speakleash/...}. Ustawienia są w dwóch plikach: \kod{config.yaml} (parametry generowania osobno dla
 odpowiedzi, rozmowy i zadań hurtowych, wyszukiwarka, ścieżki) i \kod{.env} (adres Ollamy i nazwy modeli).
 
-\zrzut{code_settings}{Kod: wczytanie ustawień z \kod{config.yaml} i zmiennych środowiskowych.}
+\ekran{code_settings}{Kod: wczytanie ustawień z \kod{config.yaml} i zmiennych środowiskowych.}
 
-\zrzut{check}{Wynik: \kod{assistant check}.}
+\ekran{check}{Wynik: \kod{assistant check}.}
 
 \begin{table}[H]
 \centering
@@ -64,4 +64,4 @@ Klient Ollamy (\kod{llm.py}) ma cztery metody: zwykły czat (z parametrami i opc
 strumieniowy, zapytanie z obrazem i embeddingi. Parametr \kod{keep\_alive="30m"} trzyma model w pamięci między
 pytaniami, bo ponowne ładowanie Bielika trwa kilka sekund.
 
-\zrzut{code_llm}{Kod: klient Ollamy (\kod{llm.py}).}
+\ekran{code_llm}{Kod: klient Ollamy (\kod{llm.py}).}

@@ -7,7 +7,7 @@ wizyjny \kod{gemma3:4b} dostaje obraz i polecenie ,,przepisz cały tekst i jedny
 w ustalonym układzie (\kod{TEXT:} i \kod{PICTURE:}) wycinam tekst i usuwam powtórzone linie, bo mały model czasem je
 dubluje. Potem Bielik dostaje odczytany tekst i pytanie studenta i odpowiada tylko na podstawie tego tekstu.
 
-\zrzut{code_vision}{Kod: odczyt obrazu i odpowiedź (\kod{vision.py}).}
+\ekran{code_vision}{Kod: odczyt obrazu i odpowiedź (\kod{vision.py}).}
 
 Sześć obrazów testowych narysowałem skryptem \kod{scripts/make\_sample\_images.py} (Pillow): plan zajęć, ogłoszenie
 o egzaminie, godziny dziekanatu, plakat stypendialny, plan budynku i odręczną notatkę.
@@ -21,11 +21,11 @@ o egzaminie, godziny dziekanatu, plakat stypendialny, plan budynku i odręczną 
   \caption{Przykładowe obrazy: ogłoszenie, odręczna notatka, plan zajęć, plan budynku.}
 \end{figure}
 
-\zrzut{image_notice}{Wynik: pytanie o ogłoszenie egzaminu -- odczyt i odpowiedź bezbłędne.}
+\ekran{image_notice}{Wynik: pytanie o ogłoszenie egzaminu -- odczyt i odpowiedź bezbłędne.}
 
-\zrzut{image_note}{Wynik: odręczna notatka -- drobne błędy odczytu.}
+\ekran{image_note}{Wynik: odręczna notatka -- drobne błędy odczytu.}
 
-\zrzut{image_timetable}{Wynik: plan zajęć -- tabela odczytana z przesuniętymi komórkami.}
+\ekran{image_timetable}{Wynik: plan zajęć -- tabela odczytana z przesuniętymi komórkami.}
 
 Ogłoszenie, czyli zwykły drukowany tekst, model odczytał bez błędu, a Bielik poprawnie podał termin, salę i datę
 końca zapisów. Przy odręcznej notatce \kod{gemma3:4b} przekręcił dwa słowa (,,IOS'' odczytał jako ,,10S'',

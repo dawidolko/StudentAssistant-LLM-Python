@@ -3,22 +3,28 @@
 \label{sec:aplikacja}
 
 Polecenie \kod{assistant web} (w Dockerze uruchamiane automatycznie) startuje aplikację Gradio pod adresem
-\url{http://localhost:7880}. Nagłówek pokazuje używane modele i to, czy Ollama odpowiada. Każda zakładka jest osobnym
-plikiem w \kod{src/assistant/web/tabs/} i korzysta z tej samej klasy \kod{Assistant} co terminal. Odpowiedź ma postać
-karty: zielonej, gdy opiera się na dokumentach (z treścią cytowanych paragrafów), pomarańczowej, gdy w dokumentach
-nie było odpowiedzi, i szarej w trybie bez RAG. Przyciski nad nagłówkiem przełączają język interfejsu (PL / EN)
-i motyw jasny lub ciemny; wybór zapamiętuje przeglądarka.
+\url{http://localhost:7880}. Wygląd nawiązuje do fikcyjnej uczelni: u góry jest wąski pasek z herbem i nazwą
+\emph{Akademia Przykładowa · Asystent studenta}, a obok jedna dyskretna linia stanu z używanymi modelami i informacją,
+czy Ollama odpowiada. Nawigacja jest w panelu bocznym po lewej: sześć widoków, każdy w osobnym pliku w
+\kod{src/assistant/web/views/}, wszystkie korzystające z tej samej klasy \kod{Assistant} co terminal. Przełączenie
+widoku zmienia tylko atrybut strony w przeglądarce, więc nie czeka na serwer, nie gubi odpowiedzi i nie przesuwa
+układu.
 
-\zrzut{web_01_ask}{Zakładka \emph{Zapytaj}: odpowiedź z cytatem §7.3.}
+Widok \emph{Zapytaj} jest rozmową. Cytaty \kod{[§X.Y]} w odpowiedzi zamieniają się w numerowane przypisy, a treść
+cytowanych paragrafów jest zwinięta pod odpowiedzią w sekcji \emph{Źródła}. Etykieta pod odpowiedzią mówi, czy
+pochodzi ona z dokumentów, czy nie było jej w dokumentach, czy odpowiadał sam model. W panelu bocznym są też
+przełączniki języka interfejsu (PL / EN) i motywu jasnego lub ciemnego; wybór zapamiętuje przeglądarka.
 
-\zrzut{web_02_image}{Zakładka \emph{Obraz}: pytanie o plakat stypendialny.}
+\ekran{web_01_ask}{Widok \emph{Zapytaj}: rozmowa z przypisem do §7.3 i odmową przy pytaniu spoza dokumentów.}
 
-\zrzut{web_03_batch}{Zakładka \emph{Pliki hurtowo}: statystyki, tabela i pliki wynikowe.}
+\ekran{web_02_image}{Widok \emph{Obraz}: pytanie o plakat stypendialny.}
 
-\zrzut{web_04_chat}{Zakładka \emph{Rozmowa o plikach}: pytanie i pytanie uzupełniające.}
+\ekran{web_03_batch}{Widok \emph{Pliki hurtowo}: statystyki, tabela i pliki wynikowe.}
 
-\zrzut{web_05_knowledge}{Zakładka \emph{Dokumenty (RAG)}: wyszukiwanie paragrafów (górna część strony; niżej jest cała baza wiedzy).}
+\ekran{web_04_chat}{Widok \emph{Rozmowa o plikach}: pytanie i pytanie uzupełniające.}
 
-\zrzut{web_06_evaluation}{Zakładka \emph{Ewaluacja}: wykres i tabele z ostatniego uruchomienia \kod{assistant evaluate}.}
+\ekran{web_05_knowledge}{Widok \emph{Dokumenty (RAG)}: wyszukiwanie paragrafów (górna część strony; niżej jest cała baza wiedzy).}
 
-\zrzut{web_07_dark_en}{Interfejs po angielsku w motywie ciemnym.}
+\ekran{web_06_evaluation}{Widok \emph{Ewaluacja}: wykres i tabele z ostatniego uruchomienia \kod{assistant evaluate}.}
+
+\ekran{web_07_dark_en}{Interfejs po angielsku w motywie ciemnym.}

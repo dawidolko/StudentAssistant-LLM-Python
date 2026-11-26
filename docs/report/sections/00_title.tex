@@ -1,21 +1,33 @@
 \begin{titlepage}
-  \centering
-  \vspace*{3cm}
-  {\large Uniwersytet Rzeszowski\par}
-  \vspace{0.2cm}
-  {\large Wydział Nauk Ścisłych i Technicznych\par}
-  \vspace{0.5cm}
-  {\large Wprowadzenie do dużych modeli językowych\par}
-  \vspace{2.5cm}
-  {\LARGE\bfseries Projekt zaliczeniowy\par}
-  \vspace{0.6cm}
-  {\Large Asystent studenta z wykorzystaniem LLM\par}
-  \vspace{0.3cm}
-  {\large Polski czatbot na modelu Bielik z RAG na dokumentach uczelni\par}
-  \vspace{3cm}
-  {\large Piotr Rojek\par}
-  \vspace{0.2cm}
-  {\large Nr albumu: <NR\_ALBUMU>\par}
-  \vfill
-  {\large Rzeszów, 26 listopada 2026\par}
+  \begin{tikzpicture}[remember picture, overlay]
+    \fill[navy] (current page.north west) rectangle ([yshift=-11.5cm]current page.north east);
+    \fill[amber] ([yshift=-11.5cm]current page.north west) rectangle ([yshift=-11.8cm]current page.north east);
+    \fill[paper] (current page.south west) rectangle ([yshift=2.2cm]current page.south east);
+    \draw[rule, line width=0.6pt] ([yshift=2.2cm]current page.south west) -- ([yshift=2.2cm]current page.south east);
+    \node[anchor=north west, text width=15cm, align=left, text=white, font=\sffamily]
+      at ([xshift=2.4cm, yshift=-2.2cm]current page.north west) {%
+        {\small\color{amber}\bfseries UNIWERSYTET RZESZOWSKI\par}
+        \vspace{1mm}
+        {\small Wydział Nauk Ścisłych i Technicznych\par}
+        {\small Wprowadzenie do dużych modeli językowych -- projekt zaliczeniowy\par}
+        \vspace{2.2cm}
+        {\fontsize{28}{32}\selectfont\bfseries Asystent studenta\par}
+        \vspace{2mm}
+        {\Large z wykorzystaniem LLM\par}
+        \vspace{5mm}
+        {\normalsize\color{white!80!navy} Polski czatbot na modelu Bielik z RAG na dokumentach uczelni\par}
+      };
+    \node[anchor=south west, font=\sffamily\small, text=navy]
+      at ([xshift=2.4cm, yshift=0.8cm]current page.south west) {Rzeszów, 26 listopada 2026};
+    \node[anchor=north west, font=\sffamily, text=navy]
+      at ([xshift=2.4cm, yshift=-13.4cm]current page.north west) {%
+        \renewcommand{\arraystretch}{1.7}%
+        \begin{tabular}{@{}>{\color{amber}\bfseries\small}l l@{}}
+          AUTOR & Piotr Rojek \\
+          NR ALBUMU & <NR\_ALBUMU> \\
+          PRZEDMIOT & Wprowadzenie do dużych modeli językowych \\
+          MODELE & Bielik 11B v3.0, gemma3:4b, bge-m3 (Ollama) \\
+        \end{tabular}%
+      };
+  \end{tikzpicture}
 \end{titlepage}
