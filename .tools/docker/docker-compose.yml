@@ -1,0 +1,63 @@
+# =============================================================================
+# Student Assistant: one-command run.
+#
+#   docker compose -f .tools/docker/docker-compose.yml up --build
+#
+# Starts Ollama, pulls Bielik 11B, gemma3:4b and bge-m3 on the first run (about
+# 11 GB) and serves the web app on http://localhost:7880. On macOS Docker cannot
+# use the GPU, so with Ollama installed natively the app can use it instead:
+#
+#   OLLAMA_HOST=http://host.docker.internal:11434 \
+#     docker compose -f .tools/docker/docker-compose.yml up --build --no-deps app
+# =============================================================================
+
+name: student-assistant
+
+services:
+  ollama:
+    image: ollama/ollama:0.32.6
+    restart: unless-stopped
+    volumes:
+      - ${OLLAMA_DATA:-ollama}:/root/.ollama
+    environment:
+      OLLAMA_KEEP_ALIVE: 30m
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
+  models:
+    image: ollama/ollama:0.32.6
+    depends_on:
+      ollama:
+        condition: service_healthy
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    entrypoint: ["sh", "-c"]
+    command:
+      - ollama pull ${CHAT_MODEL:-hf.co/speakleash/Bielik-11B-v3.0-Instruct-GGUF:Q4_K_M} && ollama pull ${VISION_MODEL:-gemma3:4b} && ollama pull ${EMBED_MODEL:-bge-m3}
+    restart: "no"
+
+  app:
+    build:
+      context: ../..
+      dockerfile: .tools/docker/Dockerfile
+    depends_on:
+      models:
+        condition: service_completed_successfully
+    restart: unless-stopped
+    environment:
+      OLLAMA_HOST: ${OLLAMA_HOST:-http://ollama:11434}
+      CHAT_MODEL: ${CHAT_MODEL:-hf.co/speakleash/Bielik-11B-v3.0-Instruct-GGUF:Q4_K_M}
+      VISION_MODEL: ${VISION_MODEL:-gemma3:4b}
+      EMBED_MODEL: ${EMBED_MODEL:-bge-m3}
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    ports:
+      - "${APP_PORT:-7880}:7880"
+    volumes:
+      - ../../out:/app/out
+
+volumes:
+  ollama:
