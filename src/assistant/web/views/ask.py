@@ -31,7 +31,7 @@ def build(assistant: Assistant, t: Translator) -> None:
         gr.HTML(view_head("tab.ask", "lead.ask"))
         chatbot = gr.Chatbot(
             show_label=False,
-            height=480,
+            height=640,
             elem_id="ask-chat",
             placeholder=f'<p class="chat-empty">{both("answer.hint")}</p>',
         )

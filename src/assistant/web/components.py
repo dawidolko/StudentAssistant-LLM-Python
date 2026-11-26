@@ -90,7 +90,7 @@ def reply_html(answer: Answer, knowledge: KnowledgeBase) -> str:
     meta = f"{escape(model)} · {answer.latency_s:.1f} s"
     if found:
         meta += f" · {both('card.retrieved')}: {found}"
-    parts.append(f'<p class="reply-meta"><span class="tag">{both(tag)}</span>{meta}</p></div>')
+    parts.append(f'<p class="reply-meta"><span class="tag">{both(tag)}</span><span>{meta}</span></p></div>')
     return "".join(parts)
 
 
