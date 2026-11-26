@@ -61,8 +61,9 @@ def knowledge(
 def evaluate(
     output: Path = typer.Option(Path("examples/evaluation"), "--output", "-o", help="Folder for the results."),
     skip_llm: bool = typer.Option(False, help="Only the retrievers, no chat model calls."),
+    rescore: bool = typer.Option(False, help="Score the saved answers again instead of asking the model."),
 ) -> None:
-    console.print(evaluation.run(Assistant(), output, progress_bar("asking"), skip_llm))
+    console.print(evaluation.run(Assistant(), output, progress_bar("asking"), skip_llm, rescore))
 
 
 def web(

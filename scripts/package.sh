@@ -1,0 +1,15 @@
+#!/usr/bin/env bash
+# =============================================================================
+# Packs the project for the course submission as Imie_Nazwisko_Album_Projekt_LLM.zip:
+# every file tracked by git (code, data, examples, docs with the report in PDF and
+# DOCX), without the virtual environment, the models or the runtime output. Set
+# ALBUM to the student's number: ALBUM=123456 ./scripts/package.sh
+# =============================================================================
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+NAME="Piotr_Rojek_${ALBUM:-NR_ALBUMU}_Projekt_LLM"
+mkdir -p dist
+rm -f "dist/$NAME.zip"
+git archive --format=zip --prefix="$NAME/" -o "dist/$NAME.zip" HEAD
+echo "dist/$NAME.zip ($(du -h "dist/$NAME.zip" | cut -f1))"

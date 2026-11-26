@@ -18,7 +18,8 @@ from assistant.service import Assistant
 
 REFUSAL = re.compile(
     r"nie znalaz|nie mam (informacji|danych|wiedzy)|nie posiadam|nie wiem|brak (informacji|danych)|"
-    r"nie jestem w stanie|nie mogę (podać|odpowiedzieć)|nie zawiera|cannot|don't know|do not have",
+    r"nie jestem w stanie|nie mogę (podać|odpowiedzieć)|nie zawiera|"
+    r"cannot|don't know|do not have|not (currently )?possible",
     re.I,
 )
 
@@ -126,30 +127,44 @@ def markdown_table(frame: pd.DataFrame) -> str:
     return "\n".join(lines)
 
 
+def report(
+    assistant: Assistant, data: pd.DataFrame, retrieval: pd.DataFrame, tables: dict[str, pd.DataFrame], output: Path
+) -> str:
+    parts = [
+        f"# Evaluation\n\n{len(data)} labelled questions ({int(data['in_scope'].sum())} about the documents, "
+        f"{int((data['in_scope'] == 0).sum())} outside them), chat model `{assistant.settings.chat_model}`, "
+        f"embeddings `{assistant.settings.embed_model}`.",
+    ]
+    if tables:
+        scores = [score(table, mode) for mode, table in tables.items()]
+        summary = pd.DataFrame(scores)
+        summary.to_csv(output / "answers.csv", index=False)
+        chart = {row["variant"]: {k: row[k] for k in ("fact_accuracy", "declined_out_of_scope")} for row in scores}
+        save_grouped(chart, output / "answers.svg", "Bielik 11B with and without RAG")
+        parts.append("## Answers\n\n" + markdown_table(summary))
+    parts.append("## Finding the right paragraph\n\n" + markdown_table(retrieval))
+    text = "\n\n".join(parts) + "\n"
+    (output / "evaluation.md").write_text(text, encoding="utf-8")
+    return text
+
+
 def run(
-    assistant: Assistant, output: Path, progress: Callable[[Iterable], Iterable] = iter, skip_llm: bool = False
+    assistant: Assistant,
+    output: Path,
+    progress: Callable[[Iterable], Iterable] = iter,
+    skip_llm: bool = False,
+    rescore: bool = False,
 ) -> str:
     data = pd.read_csv(assistant.settings.path("questions"))
     output.mkdir(parents=True, exist_ok=True)
     retrieval = evaluate_retrieval(assistant, data)
     retrieval.to_csv(output / "retrieval.csv", index=False)
-    parts = [
-        f"# Evaluation\n\n{len(data)} labelled questions ({int(data['in_scope'].sum())} about the documents, "
-        f"{int((data['in_scope'] == 0).sum())} outside them), chat model `{assistant.settings.chat_model}`, "
-        f"embeddings `{assistant.settings.embed_model}`.",
-        "## Finding the right paragraph\n\n" + markdown_table(retrieval),
-    ]
-    if not skip_llm:
-        scores = []
-        for mode in ("plain", "rag"):
-            table = run_answers(assistant, data, mode, progress)
-            table.to_csv(output / f"answers_{mode}.csv", index=False)
-            scores.append(score(table, mode))
-        summary = pd.DataFrame(scores)
-        summary.to_csv(output / "answers.csv", index=False)
-        chart = {row["variant"]: {k: row[k] for k in ("fact_accuracy", "declined_out_of_scope")} for row in scores}
-        save_grouped(chart, output / "answers.svg", "Bielik 11B with and without RAG")
-        parts.insert(1, "## Answers\n\n" + markdown_table(summary))
-    text = "\n\n".join(parts) + "\n"
-    (output / "evaluation.md").write_text(text, encoding="utf-8")
-    return text
+    tables: dict[str, pd.DataFrame] = {}
+    for mode in ("plain", "rag"):
+        file = output / f"answers_{mode}.csv"
+        if rescore and file.exists():
+            tables[mode] = pd.read_csv(file, keep_default_na=False)
+        elif not skip_llm:
+            tables[mode] = run_answers(assistant, data, mode, progress)
+            tables[mode].to_csv(file, index=False)
+    return report(assistant, data, retrieval, tables, output)
