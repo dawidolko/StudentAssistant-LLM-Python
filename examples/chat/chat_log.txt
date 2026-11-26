@@ -1,0 +1,22 @@
+Chat about komunikat_samorzadu.txt, notatka_z_wykladu_sieci.md, ogloszenie_rekrutacja_erasmus.txt, student_guide_en.md
+Model: hf.co/speakleash/Bielik-11B-v3.0-Instruct-GGUF:Q4_K_M
+
+YOU: Do kiedy trwa rekrutacja na Erasmus+ i ile miejsc jest na studia za granicą?
+
+ASSISTANT: Rekrutacja na wyjazdy w ramach programu Erasmus+ trwa od 1 grudnia do 20 stycznia. W tym roku uczelnia ma 42 miejsca na studia za granicą [ogloszenie_rekrutacja_erasmus.txt].
+
+YOU: Jaki certyfikat językowy jest potrzebny?
+
+ASSISTANT: Wymagany jest certyfikat językowy na poziomie co najmniej B2 [ogloszenie_rekrutacja_erasmus.txt].
+
+YOU: A kiedy będą wyniki?
+
+ASSISTANT: Wyniki zostaną ogłoszone do 15 lutego [ogloszenie_rekrutacja_erasmus.txt].
+
+YOU: Kiedy jest kolokwium z sieci komputerowych i z czego?
+
+ASSISTANT: Kolokwium odbędzie się 12 stycznia na laboratoriach, a obejmie warstwy modelu TCP/IP oraz adresację IPv4 i IPv6 [notatka_z_wykladu_sieci.md].
+
+YOU: What should an international student do before classes start?
+
+ASSISTANT: Przed rozpoczęciem zajęć międzynarodowy student powinien aktywować konto w USOS-P i zmienić hasło przy pierwszym logowaniu. Ponadto należy odnowić legitymację studencką na początku semestru w dziekanacie, który jest otwarty od poniedziałku do czwartku w godzinach 9:00-14:00 [student_guide_en.md].

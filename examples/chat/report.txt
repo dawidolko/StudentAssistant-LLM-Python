@@ -1,0 +1,21 @@
+CHAT REPORT
+============================================================
+Model:      hf.co/speakleash/Bielik-11B-v3.0-Instruct-GGUF:Q4_K_M
+Created:    2026-11-26 13:24
+Files:      komunikat_samorzadu.txt, notatka_z_wykladu_sieci.md, ogloszenie_rekrutacja_erasmus.txt, student_guide_en.md
+Questions:  5
+
+Files cited in answers
+------------------------------------------------------------
+  komunikat_samorzadu.txt                    0
+  notatka_z_wykladu_sieci.md                 1
+  ogloszenie_rekrutacja_erasmus.txt          3
+  student_guide_en.md                        1
+
+Questions
+------------------------------------------------------------
+  1. Do kiedy trwa rekrutacja na Erasmus+ i ile miejsc jest na studia za granicą?
+  2. Jaki certyfikat językowy jest potrzebny?
+  3. A kiedy będą wyniki?
+  4. Kiedy jest kolokwium z sieci komputerowych i z czego?
+  5. What should an international student do before classes start?

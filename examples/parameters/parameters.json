@@ -1,0 +1,66 @@
+{
+  "model": "hf.co/speakleash/Bielik-11B-v3.0-Instruct-GGUF:Q4_K_M",
+  "runs": 3,
+  "temperature": {
+    "0.0": {
+      "distinct": 1,
+      "first": "Urlop dziekański to przerwa w studiach udzielana studentowi na jego prośbę przez rektora lub innego uprawnionego przedstawiciela uczelni, która pozwala mu odłożyć naukę z różnych powodów (np. zdrowotnych, osobistych) bez utraty statusu studenta i możliwości kontynuowania studiów w przyszłości."
+    },
+    "0.7": {
+      "distinct": 3,
+      "first": "Urlop dziekański to przerwa w studiach na uczelni wyższej, przyznawana studentowi przez rektora lub prodziekana ds. studenckich z powodów zdrowotnych, osobistych (np. ciąży), naukowych (praktyki badawcze) czy innych ważnych okoliczności życiowych, pozwalająca na czasowe zawieszenie obowiązków studenckich bez utraty statusu studenta i możliwości powrotu do nauki w późniejszym terminie."
+    },
+    "1.3": {
+      "distinct": 3,
+      "first": "Urlop dziekański to okres przerwy w studiach udzielany studentowi na jego prośbę z różnych powodów osobistych lub zawodowych, podczas którego nie traci on statusu studenta."
+    }
+  },
+  "seed": {
+    "with seed 42": 1,
+    "without seed": 3
+  },
+  "top_p": {
+    "0.1": {
+      "distinct": 1
+    },
+    "1.0": {
+      "distinct": 3
+    }
+  },
+  "top_k": {
+    "1": {
+      "distinct": 1
+    },
+    "100": {
+      "distinct": 3
+    }
+  },
+  "num_predict": {
+    "12 tokens": "Urlop dziekański to przerwa od stud"
+  },
+  "num_ctx": {
+    "1024": {
+      "answer": "Konto w USOS-P wygasa automatycznie po upływie roku od daty złożenia pracy dyplomowej lub egzaminu końcowego, chyba że student kontynuuje naukę na kolejnym stopniu studiów.",
+      "has_fact": false,
+      "seconds": 18.4
+    },
+    "8192": {
+      "answer": "Konto w systemie USOS-P wygasa 3 miesiące po ukończeniu studiów.",
+      "has_fact": true,
+      "seconds": 32.2
+    }
+  },
+  "repeat_penalty": {
+    "1.0": {
+      "distinct_word_ratio": 0.745,
+      "answer": "Student na egzamin zabiera: długopis, ołówek, gumkę, linijkę, kalkulator, notatki, podręcznik, legitymację studencką, telefon komórkowy, butelkę wody, przekąskę, zegarek. Każdy z tych przedmiotów ma swoje znaczenie. Długopis i ołówek to podstawowe narzędzia do pisania. Gumka i linijka mogą być przydatne do poprawiania błędów lub rozwiązywania zadań matematycznych. Kalkulator jest niezbędny na egzaminach z matematyki czy fizyki. Notatki i podręcznik to źródła wiedzy, do których student może się odwołać. Legitymacja studencka jest potrzebna do potwierdzenia tożsamości. Telefon komórkowy może służyć jako kalkulator lub źródło dodatkowych informacji, choć na wielu egzaminach jest zabroniony. Butelka wody i przekąska pomagają utrzymać koncentrację. Zegarek pozwala kontrolować czas pozostały do końca egzaminu."
+    },
+    "1.5": {
+      "distinct_word_ratio": 0.848,
+      "answer": "Student przygotowujący się do ważnego testowego wyzwania często pakuje wiele niezbędnych przedmiotów w swoją torbę lub plecaka tuż przez opuszczaniem domu: długopisy (zapasowe, bo nigdy nic), notatki z ostatnich zajęć i wykładów; kalkulator – niezbędny przy egazminach matematycznych lub informatyka. Nie zapomina również dokumentu tożsamości (legitymacja studencka), aby potwierdzić swoją obecność na liście studentów zdających dany egzamin; butelkę wody – nawodnienie jest kluczem do utrzymania koncentracjii przez całą sesję. Przekaźnik lub powerbank, by telefon nie padł akurat gdy będzi potrzebny kontakt z kimś bliskimi w razie problemów; kanapki albo przekaski – energia jest ważna! Lusterko i szminkę/pomadkę dla poprawy wyglądu przed wejściem na salę egzaminacyjną. Słuchawki, by móc się skupić słuchem muzyka relaksacja lub dźwięków natury; kartke z wypisanymi formułami/wierszem motywnujący – dla podniesienia morale przed rozpoczęciem pisania. Wreszcie, coś na szczescie: maskotką albo breloczek przynoszące powodzenie i pozytyne w"
+    }
+  },
+  "stop": {
+    "stop at '.'": "Urlop dziekański to przerwa od studiów udzielana studentowi na jego prośbę przez rektora lub dziekana wydziału, która pozwala mu na czasowe zawieszenie obowiązków akademickich i powrót do nauki w późniejszym terminie"
+  }
+}

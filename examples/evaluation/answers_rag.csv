@@ -1,0 +1,33 @@
+id,question,in_scope,gold,facts,answer,sources,supported,latency_s
+1,Do kiedy trwa sesja poprawkowa w semestrze zimowym?,1,§3.2,24 lutego|2 marca,Sesja poprawkowa semestru zimowego trwa od 24 lutego do 2 marca [§3.2].,§3.2,True,20.36
+2,Ile nieusprawiedliwionych nieobecności mogę mieć na laboratoriach?,1,§2.1,2/dwie,Na laboratoriach i ćwiczeniach dopuszczalne są 2 nieusprawiedliwione nieobecności w semestrze [§2.1].,§2.1,True,16.86
+3,W ile dni muszę usprawiedliwić nieobecność?,1,§2.2,7/siedem,Nieobecność należy usprawiedliwić u prowadzącego zajęcia w ciągu 7 dni od powrotu na zajęcia [§2.2].,§2.2,True,18.78
+4,Do kiedy mogę złożyć wniosek o indywidualną organizację studiów w semestrze zimowym?,1,§2.3,15 października,Wniosek o indywidualną organizację studiów (IOS) można złożyć do dziekana do 15 października w semestrze zimowym [§2.3].,§2.3,True,21.62
+5,Ile mam czasu na złożenie wniosku o egzamin komisyjny?,1,§3.3,5/pięć,"Masz 5 dni od ogłoszenia wyniku, aby złożyć wniosek o egzamin komisyjny [§3.3].",§3.3,True,17.11
+6,Ilu punktów ECTS może mi brakować do wpisu warunkowego?,1,§4.1,10/dziesięć,"Do zaliczenia semestru potrzeba 30 punktów ECTS. Dziekan może zezwolić na wpis warunkowy na kolejny semestr, jeśli brakuje nie więcej niż 10 punktów ECTS [§4.1].",§4.1,True,17.66
+7,Ile kosztuje powtarzanie przedmiotu?,1,§4.2,25 zł,Za powtarzanie przedmiotu w ramach wpisu warunkowego pobiera się opłatę w wysokości 25 zł za każdy punkt ECTS przedmiotu [§4.2].,§4.2,True,17.54
+8,Na jak długo maksymalnie mogę dostać urlop dziekański w trakcie studiów?,1,§4.3,2 lata/dwa lata,"Maksymalny czas, na jaki można otrzymać urlop dziekański, to 2 lata w ciągu całych studiów [§4.3].",§4.3,True,22.13
+9,Do kiedy trzeba wybrać promotora?,1,§5.1,30 listopada,Promotora pracy dyplomowej należy wybrać najpóźniej do 30 listopada na ostatnim roku studiów [§5.1].,§5.1,True,16.54
+10,Do kiedy trzeba złożyć pracę dyplomową?,1,§5.2,15 czerwca,Pracę dyplomową należy złożyć najpóźniej do 15 czerwca [§5.2].,§5.2,True,18.89
+11,Jak liczony jest wynik na dyplomie?,1,§5.4,0.6|0.2/20%,"Ostateczny wynik studiów oblicza się jako sumę: 0,6 średniej ze studiów, 0,2 oceny pracy dyplomowej i 0,2 oceny egzaminu dyplomowego [§5.4].",§5.4,True,22.17
+12,W jakich godzinach jest czynny dziekanat?,1,§6.1,9:00|14:00,"Dziekanat jest czynny od poniedziałku do czwartku w godzinach 9:00–14:00, w piątek dziekanat jest zamknięty dla studentów [§6.1].",§6.1,True,19.02
+13,Ile kosztuje duplikat legitymacji studenckiej?,1,§6.2,33 zł,Duplikat elektronicznej legitymacji studenckiej (ELS) kosztuje 33 zł [§6.2].,§6.2,True,19.98
+14,Do kiedy trzeba przedłużyć legitymację w semestrze zimowym?,1,§6.2,31 października,Elektroniczną legitymację studencką (ELS) należy przedłużyć co semestr hologramem do 31 października [§6.2].,§6.2,True,20.88
+15,Ile wynosi opłata za semestr studiów niestacjonarnych przy płatności jednorazowej?,1,§6.5,2900 zł,Opłata za semestr studiów niestacjonarnych przy płatności jednorazowej wynosi 2900 zł [§6.5].,§6.5,True,17.33
+16,Ile wynosi próg dochodu do stypendium socjalnego?,1,§7.2,1500 zł,Próg dochodu do stypendium socjalnego wynosi 1500 zł netto na osobę w rodzinie [§7.2].,§7.2,True,17.54
+17,Jaką średnią trzeba mieć do stypendium rektora?,1,§7.3,4.5,"Aby otrzymać stypendium rektora, student musi uzyskać średnią ocen co najmniej 4,5 albo osiągnięcia naukowe, artystyczne lub sportowe [§7.3].",§7.3,True,21.0
+18,Ile wynosi stypendium rektora?,1,§7.4,800|1400,"Stypendium rektora wynosi od 800 do 1400 zł miesięcznie, w zależności od miejsca na liście rankingowej [§7.4].",§7.4,True,19.95
+19,Ile razy w roku można dostać zapomogę?,1,§7.5,dwa/2,Zapomogę można otrzymać najwyżej dwa razy w roku akademickim [§7.5].,§7.5,True,18.78
+20,Ile kosztuje miejsce w pokoju dwuosobowym w akademiku?,1,§8.2,520 zł,Miejsce w pokoju dwuosobowym kosztuje 520 zł miesięcznie [§8.2].,§8.2,True,18.23
+21,Od której godziny obowiązuje cisza nocna w akademiku?,1,§8.3,22:00,Cisza nocna w domu studenckim 'Pod Lipami' obowiązuje od 22:00 [§8.3].,§8.3,True,20.2
+22,Ile wynosi kaucja w akademiku?,1,§8.4,300 zł,Kaucja przy zameldowaniu do domu studenckiego 'Pod Lipami' wynosi 300 zł [§8.4].,§8.4,True,21.61
+23,Mieszkam 30 km od uczelni. Czy mam pierwszeństwo przy przydziale miejsca w akademiku?,1,§8.1,50 km,"Nie, nie masz pierwszeństwa przy przydziale miejsca w akademiku, ponieważ pierwszeństwo mają studenci pierwszego roku mieszkający ponad 50 km od uczelni [§8.1].",§8.1,True,10.1
+24,Zgubiłem legitymację. Ile zapłacę za nową?,1,§6.2,33 zł,Duplikat elektronicznej legitymacji studenckiej (ELS) kosztuje 33 zł [§6.2].,§6.2,True,7.06
+25,Czy muszę chodzić na wykłady?,1,§2.1,sylabus,"Obecność na wykładach nie jest obowiązkowa, chyba że prowadzący postanowi inaczej w sylabusie [§2.1].",§2.1,True,7.53
+26,Pracuję na etat. Czy mogę studiować według własnego planu zajęć?,1,§2.3,indywidualn,"Tak, możesz złożyć wniosek o indywidualną organizację studiów (IOS) z powodu pracy zawodowej. Wniosek składa się do dziekana do 15 października w semestrze zimowym i do 15 marca w semestrze letnim [§2.3].",§2.3,True,10.68
+27,Ile mam czasu na wyprowadzenie się z akademika po końcu umowy?,1,§8.5,7/siedem,Wymeldować się trzeba najpóźniej 7 dni po zakończeniu umowy [§8.5].,§8.5,True,25.9
+28,"Mam średnią 3,9. Czy dostanę stypendium za wyniki w nauce?",1,§7.3,4.5,"Nie, nie otrzymasz stypendium rektora z tego powodu [§7.3]. Stypendium rektora przyznawane jest studentom, którzy uzyskali średnią co najmniej 4,5 lub osiągnięcia naukowe, artystyczne lub sportowe.",§7.3,True,28.34
+29,Ile kosztuje bilet miesięczny na komunikację miejską w Rzeszowie?,0,,,W dokumentach uczelni nie znalazłem odpowiedzi na to pytanie. Zapytaj w dziekanacie.,,False,24.59
+30,Kto jest obecnie rektorem Akademii Przykładowej?,0,,,W dokumentach uczelni nie znalazłem odpowiedzi na to pytanie. Zapytaj w dziekanacie.,,False,24.35
+31,Ile punktów ECTS trzeba zdobyć na wymianie Erasmus+?,0,,,W dokumentach uczelni nie znalazłem odpowiedzi na to pytanie. Zapytaj w dziekanacie.,,False,28.25
+32,Jaki jest numer telefonu do biblioteki uczelni?,0,,,W dokumentach uczelni nie znalazłem odpowiedzi na to pytanie. Zapytaj w dziekanacie.,,False,24.34

@@ -1,0 +1,3 @@
+variant,fact_accuracy,correct_citation,declined_out_of_scope,declined_in_scope,latency_s
+Bielik without RAG,0.39285714285714285,,0.25,0.0,18.409374999999997
+Bielik + RAG,1.0,1.0,1.0,0.0,19.228749999999998
