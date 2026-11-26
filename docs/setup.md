@@ -37,6 +37,8 @@ docker compose -f .tools/docker/docker-compose.yml exec app assistant ask "Ile k
 
 Files written by the app (`out/`) are bind-mounted back to the host.
 
+The web app has no login, so Compose publishes it on `127.0.0.1` only (`APP_BIND`, default `127.0.0.1`) and Ollama is not published at all. Set `APP_BIND=0.0.0.0` only when the app sits behind a reverse proxy that asks for a login; `APP_PORT` changes the port (default 7880).
+
 ### macOS: use the GPU
 
 Docker on macOS has no access to the Apple GPU, so Ollama inside a container runs on the CPU only and Bielik 11B
