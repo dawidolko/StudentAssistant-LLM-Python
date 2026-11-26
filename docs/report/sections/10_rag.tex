@@ -1,0 +1,52 @@
+\newpage
+\section{RAG na dokumentach uczelni (5.0)}
+\label{sec:rag}
+
+Bielik nie zna regulaminów Akademii Przykładowej, więc bez dokumentów może tylko zgadywać. W trybie RAG przed każdą
+odpowiedzią wyszukuję paragrafy pasujące do pytania i wklejam je do promptu.
+
+\subsection{Baza wiedzy}
+
+Cztery dokumenty w \kod{data/knowledge/} mają razem 36 paragrafów. Plik \kod{knowledge.py} dzieli je po nagłówkach
+\kod{\#\#\# §X.Y}; numeracja ciągnie się przez wszystkie dokumenty (regulamin studiów §1--§5, FAQ dziekanatu §6,
+stypendia §7, akademik §8), więc każdy numer jest jednoznaczny, a przy cytacie widać, z którego dokumentu pochodzi.
+
+\zrzut{code_knowledge}{Kod: podział dokumentu na paragrafy (\kod{knowledge.py}).}
+
+\subsection{Wyszukiwanie}
+
+\kod{retrieval.py} ma trzy metody: BM25 na ujednoliconych słowach (małe litery, bez polskich znaków, obcięte do 5
+pierwszych liter), wyszukiwanie wektorowe z wielojęzycznym modelem \kod{bge-m3} i ranking hybrydowy RRF. Wybrałem
+\kod{bge-m3}, bo popularny \kod{nomic-embed-text} jest modelem głównie angielskim, a moje dokumenty są po polsku.
+
+\zrzut{code_retrieval}{Kod: wyszukiwarka paragrafów (\kod{retrieval.py}).}
+
+\zrzut{knowledge_search}{Wynik: \kod{assistant knowledge --query "ile kosztuje akademik"}.}
+
+\subsection{Odpowiedź z cytatem}
+
+Do promptu trafiają 4 najlepsze paragrafy z rankingu hybrydowego. Model odpowiada JSON-em
+\kod{\{answer, sources, supported\}}, a w schemacie pole \kod{sources} ma listę dozwolonych wartości (\kod{enum})
+równą numerom znalezionych paragrafów. Na koniec kod sprawdza odpowiedź jeszcze raz: jeśli model uznał ją za
+niepopartą, nie podał źródła albo w tekście zacytował paragraf, którego nie dostał, student zobaczy komunikat
+,,W dokumentach uczelni nie znalazłem odpowiedzi na to pytanie'' zamiast niepewnej odpowiedzi.
+
+\zrzut{code_schema}{Kod: schemat JSON z listą dozwolonych źródeł (\kod{schema.py}).}
+
+\zrzut{code_rag}{Kod: odpowiedź z dokumentów i kontrola cytatów (\kod{rag.py}).}
+
+\subsection{Przykłady}
+
+To samo pytanie najpierw bez RAG, a potem z RAG. Bez dokumentów Bielik podaje pewnie brzmiące, ale wymyślone daty:
+
+\zrzut{plain_session}{Wynik: \kod{assistant ask --mode plain} -- odpowiedź z samej wiedzy modelu.}
+
+\zrzut{rag_session}{Wynik: \kod{assistant ask} -- odpowiedź z cytatem z regulaminu.}
+
+Pytanie, które wymaga wniosku z dokumentu (średnia 3,9 a próg 4,5):
+
+\zrzut{rag_grant}{Wynik: odpowiedź o stypendium rektora.}
+
+Pytanie spoza dokumentów -- model nie zmyśla, tylko odmawia:
+
+\zrzut{rag_out_of_scope}{Wynik: pytanie o rektora, którego nie ma w dokumentach.}

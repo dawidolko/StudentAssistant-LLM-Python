@@ -1,0 +1,64 @@
+\newpage
+\section{Parametry Ollamy}
+\label{sec:parametry}
+
+Każde zapytanie do Ollamy ma obiekt \kod{options}. W \kod{config.yaml} są trzy zestawy: \kod{generation} dla
+odpowiedzi (krótkie i powtarzalne), \kod{chat} dla rozmowy (trochę swobodniejszej, z dłuższym kontekstem)
+i \kod{batch} dla streszczeń i tłumaczeń (długie odpowiedzi).
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l l X@{}}
+\toprule
+Parametr & Wartość & Znaczenie \\
+\midrule
+\kod{temperature} & 0,2 (czat 0,4) & dzieli logity przed losowaniem; mała wartość -- prawie zawsze wygrywa najbardziej
+  prawdopodobny token, duża -- tekst jest bardziej zróżnicowany \\
+\kod{top\_p} & 0,9 & losowanie tylko z najmniejszego zbioru tokenów, których prawdopodobieństwa sumują się do \kod{top\_p} \\
+\kod{top\_k} & 40 & losowanie tylko z \kod{top\_k} najbardziej prawdopodobnych tokenów; \kod{top\_k = 1} to dekodowanie zachłanne \\
+\kod{seed} & 42 & stałe ziarno -- ten sam prompt i te same opcje dają tę samą odpowiedź \\
+\kod{num\_ctx} & 4096 (czat 8192) & okno kontekstu w tokenach; tekst, który się nie zmieści, Ollama obcina od początku \\
+\kod{num\_predict} & 400 (czat 700, zadania hurtowe 900) & maksymalna liczba wygenerowanych tokenów \\
+\kod{repeat\_penalty} & 1,1 & obniża prawdopodobieństwo tokenów, które już wystąpiły \\
+\kod{stop} & brak & napisy, na których generowanie się kończy \\
+\kod{format} & schemat JSON (RAG) & ogranicza odpowiedź do JSON-a zgodnego ze schematem \\
+\kod{keep\_alive} & 30 min & jak długo model zostaje w pamięci po ostatnim zapytaniu \\
+\bottomrule
+\end{tabularx}
+\caption{Parametry generowania w Ollamie.}
+\end{table}
+
+\subsection{Eksperyment}
+
+Skrypt \kod{scripts/parameter\_experiment.py} wysyła do Bielika te same zapytania z różnymi opcjami i zapisuje
+odpowiedzi w \kod{examples/parameters/parameters.json}. Ziarno jest domyślnie wyłączone, żeby było widać naturalną
+zmienność modelu.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{0.38\linewidth} X@{}}
+\toprule
+Test & Wynik \\
+\midrule
+\kod{temperature} 0 / 0,7 / 1,3, ,,opisz urlop dziekański jednym zdaniem'', 3 odpowiedzi & 1 / 3 / 3 różne odpowiedzi \\
+\kod{seed} przy $T = 0{,}9$, 3 odpowiedzi & z ziarnem 42: 1 różna na 3, bez ziarna: 3 na 3 \\
+\kod{top\_p} 0,1 / 1,0 przy $T = 1{,}0$ & 1 / 3 różne odpowiedzi \\
+\kod{top\_k} 1 / 100 przy $T = 1{,}0$ & 1 / 3 różne odpowiedzi \\
+\kod{num\_predict = 12} & odpowiedź urwana w połowie słowa: ,,Urlop dziekański to przerwa od stud'' \\
+\kod{num\_ctx} 1024 / 8192, cały regulamin w prompcie i pytanie o §1.3 z jego początku & przy 1024 początek promptu
+  wypadł i model zmyślił ,,rok od złożenia pracy''; przy 8192 poprawnie: ,,3 miesiące po ukończeniu studiów'' \\
+\kod{repeat\_penalty} 1,0 / 1,5, lista 12 rzeczy na egzamin & udział różnych słów 0,745 / 0,848, ale przy 1,5
+  polszczyzna się psuje (,,egazminach'', ,,koncentracjii'') \\
+\kod{stop = ["."]} & odpowiedź kończy się na pierwszej kropce \\
+\bottomrule
+\end{tabularx}
+\caption{Wpływ parametrów -- wyniki \kod{scripts/parameter\_experiment.py}.}
+\end{table}
+
+Najciekawszy okazał się \kod{num\_ctx}. Ollama nie zgłasza błędu, gdy prompt nie mieści się w oknie, tylko po
+cichu obcina jego początek -- a model i tak odpowiada pewnie, tyle że zmyśla. Dlatego czat o plikach ma okno 8192
+tokenów, a RAG wkleja do promptu tylko 4 znalezione paragrafy zamiast całych dokumentów. Drugi wniosek: wysoki
+\kod{repeat\_penalty} zmniejsza powtórzenia, ale zmusza model do unikania poprawnych końcówek słów, co w języku
+polskim szybko widać.

@@ -1,0 +1,24 @@
+\newpage
+\section{Aplikacja webowa}
+\label{sec:aplikacja}
+
+Polecenie \kod{assistant web} (w Dockerze uruchamiane automatycznie) startuje aplikację Gradio pod adresem
+\url{http://localhost:7880}. Nagłówek pokazuje używane modele i to, czy Ollama odpowiada. Każda zakładka jest osobnym
+plikiem w \kod{src/assistant/web/tabs/} i korzysta z tej samej klasy \kod{Assistant} co terminal. Odpowiedź ma postać
+karty: zielonej, gdy opiera się na dokumentach (z treścią cytowanych paragrafów), pomarańczowej, gdy w dokumentach
+nie było odpowiedzi, i szarej w trybie bez RAG. Przyciski nad nagłówkiem przełączają język interfejsu (PL / EN)
+i motyw jasny lub ciemny; wybór zapamiętuje przeglądarka.
+
+\zrzut{web_01_ask}{Zakładka \emph{Zapytaj}: odpowiedź z cytatem §7.3.}
+
+\zrzut{web_02_image}{Zakładka \emph{Obraz}: pytanie o plakat stypendialny.}
+
+\zrzut{web_03_batch}{Zakładka \emph{Pliki hurtowo}: statystyki, tabela i pliki wynikowe.}
+
+\zrzut{web_04_chat}{Zakładka \emph{Rozmowa o plikach}: pytanie i pytanie uzupełniające.}
+
+\zrzut{web_05_knowledge}{Zakładka \emph{Dokumenty (RAG)}: wyszukiwanie paragrafów (górna część strony; niżej jest cała baza wiedzy).}
+
+\zrzut{web_06_evaluation}{Zakładka \emph{Ewaluacja}: wykres i tabele z ostatniego uruchomienia \kod{assistant evaluate}.}
+
+\zrzut{web_07_dark_en}{Interfejs po angielsku w motywie ciemnym.}

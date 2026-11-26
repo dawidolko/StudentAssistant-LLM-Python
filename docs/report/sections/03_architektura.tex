@@ -1,0 +1,44 @@
+\section{Architektura}
+\label{sec:architektura}
+
+Kod jest pakietem Pythona \kod{assistant} w katalogu \kod{src/}. Terminal i aplikacja webowa korzystają z jednej
+klasy \kod{Assistant} (\kod{service.py}), więc na to samo pytanie dają tę samą odpowiedź.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l X@{}}
+\toprule
+Plik & Zadanie \\
+\midrule
+\kod{config.py} & wczytanie \kod{config.yaml} i zmiennych środowiskowych (\kod{.env}) \\
+\kod{llm.py} & klient Ollamy: czat, czat strumieniowy, zapytanie z obrazem, embeddingi \\
+\kod{prompts.py} & wszystkie prompty: rola, RAG z few-shot, odczyt obrazu, streszczenie, tłumaczenie, czat o plikach \\
+\kod{schema.py} & schemat odpowiedzi RAG (Pydantic) i jego wersja JSON z listą dozwolonych źródeł \\
+\kod{knowledge.py} & podział dokumentów na paragrafy \kod{§X.Y} \\
+\kod{retrieval.py} & BM25, embeddingi \kod{bge-m3}, ranking hybrydowy RRF \\
+\kod{rag.py} & odpowiedź z cytatem i kontrola cytatów; odpowiedź bez RAG do porównania \\
+\kod{vision.py} & odczyt tekstu z obrazu i odpowiedź na pytanie o obraz \\
+\kod{batch.py} & streszczenia i tłumaczenia wszystkich plików w folderze \\
+\kod{chat.py}, \kod{report.py} & rozmowa o plikach z historią, raport \kod{.txt}, wykres \kod{.svg} \\
+\kod{evaluate.py} & ewaluacja wyszukiwarek i odpowiedzi \\
+\kod{cli/} & polecenia terminala (Typer + Rich): \kod{single}, \kod{files}, \kod{tools}, \kod{views} \\
+\kod{web/} & aplikacja Gradio; każda zakładka w osobnym pliku w \kod{web/tabs/} \\
+\bottomrule
+\end{tabularx}
+\caption{Moduły pakietu \kod{assistant}.}
+\end{table}
+
+Przepływ pytania w trybie RAG:
+\begin{enumerate}
+  \item wyszukiwarka hybrydowa zwraca 4 paragrafy najbardziej pasujące do pytania,
+  \item Bielik dostaje prompt systemowy z paragrafami, przykład few-shot i pytanie, a odpowiada JSON-em
+        \kod{\{answer, sources, supported\}}, w którym \kod{sources} może zawierać tylko numery znalezionych paragrafów,
+  \item kod sprawdza odpowiedź: zły JSON -- jedna ponowna próba; odpowiedź oznaczona jako niepoparta, bez źródeł
+        albo z cytatem spoza znalezionych paragrafów nie trafia do studenta, zamiast niej pojawia się komunikat
+        ,,W dokumentach uczelni nie znalazłem odpowiedzi''.
+\end{enumerate}
+
+Dane są w całości wymyślone: 4 dokumenty z 36 paragrafami w \kod{data/knowledge/}, 32 pytania testowe
+z poprawnym paragrafem i kluczowymi faktami w \kod{data/questions.csv}, 4 pliki do przetwarzania hurtowego
+w \kod{data/documents/} oraz 6 obrazów wygenerowanych skryptem \kod{scripts/make\_sample\_images.py}.

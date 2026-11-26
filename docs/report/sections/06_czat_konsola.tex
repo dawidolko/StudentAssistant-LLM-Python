@@ -1,0 +1,25 @@
+\newpage
+\section{Czat w konsoli (3.0)}
+\label{sec:czat-konsola}
+
+Podstawą projektu jest zwykły czat z Bielikiem w terminalu (\kod{assistant talk}). Program trzyma listę wiadomości:
+na początku prompt systemowy z rolą asystenta studenta, a potem każde pytanie i każdą odpowiedź. Cała lista trafia do
+Ollamy przy każdym pytaniu, dzięki czemu model pamięta wcześniejszą część rozmowy. Odpowiedź przychodzi strumieniowo
+(\kod{stream=True}), więc tekst pojawia się na bieżąco, a rozmowę kończy komenda \kod{/exit}.
+
+\zrzut{code_talk}{Kod: czat w konsoli z historią (\kod{cli/single.py}).}
+
+Przykładowa rozmowa (\kod{scripts/talk\_example.py}, zapis w \kod{examples/talk/talk\_log.txt}):
+
+\begin{itemize}
+  \item ,,Jak mogę dobrze przygotować się do sesji egzaminacyjnej?'' -- Bielik podał plan w punktach
+        (harmonogram, materiały, metody nauki, rozwiązywanie starych testów),
+  \item ,,A ile godzin dziennie powinienem się uczyć?'' -- odpowiedział 6--8 godzin z przerwami i podał metodę
+        Pomodoro,
+  \item ,,Podsumuj to w trzech punktach.'' -- połączył obie wcześniejsze odpowiedzi: planowanie, metody nauki
+        i równowagę (6--8 godzin dziennie, sen).
+\end{itemize}
+
+Ostatnie pytanie nie ma sensu bez historii, a model poprawnie odniósł je do całej rozmowy. Odpowiedzi w tym trybie
+pochodzą wyłącznie z wiedzy modelu, więc nadają się do porad ogólnych, ale nie do pytań o zasady konkretnej uczelni --
+tym zajmuje się tryb RAG (rozdział \ref{sec:rag}).

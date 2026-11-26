@@ -1,0 +1,36 @@
+\newpage
+\section{Pytania o obrazy (3.5)}
+\label{sec:obrazy}
+
+Student często ma ogłoszenie albo plan zajęć jako zdjęcie z telefonu. Pytanie o obraz ma dwa kroki. Najpierw model
+wizyjny \kod{gemma3:4b} dostaje obraz i polecenie ,,przepisz cały tekst i jednym zdaniem opisz obraz''; z odpowiedzi
+w ustalonym układzie (\kod{TEXT:} i \kod{PICTURE:}) wycinam tekst i usuwam powtórzone linie, bo mały model czasem je
+dubluje. Potem Bielik dostaje odczytany tekst i pytanie studenta i odpowiada tylko na podstawie tego tekstu.
+
+\zrzut{code_vision}{Kod: odczyt obrazu i odpowiedź (\kod{vision.py}).}
+
+Sześć obrazów testowych narysowałem skryptem \kod{scripts/make\_sample\_images.py} (Pillow): plan zajęć, ogłoszenie
+o egzaminie, godziny dziekanatu, plakat stypendialny, plan budynku i odręczną notatkę.
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.48\linewidth]{ogloszenie_egzamin.png}\hfill
+  \includegraphics[width=0.48\linewidth]{notatka_odreczna.png}\\[4pt]
+  \includegraphics[width=0.48\linewidth]{plan_zajec.png}\hfill
+  \includegraphics[width=0.48\linewidth]{plan_budynku.png}
+  \caption{Przykładowe obrazy: ogłoszenie, odręczna notatka, plan zajęć, plan budynku.}
+\end{figure}
+
+\zrzut{image_notice}{Wynik: pytanie o ogłoszenie egzaminu -- odczyt i odpowiedź bezbłędne.}
+
+\zrzut{image_note}{Wynik: odręczna notatka -- drobne błędy odczytu.}
+
+\zrzut{image_timetable}{Wynik: plan zajęć -- tabela odczytana z przesuniętymi komórkami.}
+
+Ogłoszenie, czyli zwykły drukowany tekst, model odczytał bez błędu, a Bielik poprawnie podał termin, salę i datę
+końca zapisów. Przy odręcznej notatce \kod{gemma3:4b} przekręcił dwa słowa (,,IOS'' odczytał jako ,,10S'',
+,,sprawozdanie'' jako ,,sprawdzanie''), więc odpowiedź była prawie dobra. Najsłabiej wypadła tabela planu zajęć:
+model przepisał ją jako tabelę Markdown z komórkami przesuniętymi między wierszami, a odpowiedź o salach była przez
+to błędna (poprawnie: sieci komputerowe we wtorek o 8:00 w sali 214 i we wtorek o 11:30 w sali 101). Wniosek: mały
+model wizyjny dobrze radzi sobie z tekstem ciągłym, ale tabele i pismo odręczne wymagają większego modelu albo
+sprawdzenia przez człowieka.

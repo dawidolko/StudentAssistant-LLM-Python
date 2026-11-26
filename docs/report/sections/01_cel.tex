@@ -1,0 +1,39 @@
+\section{Cel projektu}
+
+Celem projektu był polski asystent studenta: aplikacja w Pythonie, która odpowiada na pytania o studia na podstawie
+dokumentów uczelni i przy każdej informacji podaje paragraf, z którego ją wzięła. Asystent potrafi też odczytać
+zdjęcie ogłoszenia albo planu zajęć, hurtowo streścić i przetłumaczyć pliki oraz rozmawiać o przesłanych plikach
+tekstowych. Wszystkie modele działają lokalnie w Ollamie, a głównym modelem jest polski Bielik 11B v3.0 zespołu
+SpeakLeash. To rozwinięcie tematu 7 z listy (,,Polski chatbot konsolowy'').
+
+Dokumenty pochodzą z fikcyjnej uczelni ,,Akademia Przykładowa'': regulamin studiów, FAQ dziekanatu, regulamin
+stypendiów i regulamin akademika. Napisałem je sam (36 paragrafów), żeby nie używać prawdziwych dokumentów
+i żeby znać poprawną odpowiedź na każde pytanie testowe.
+
+Projekt ma dwa interfejsy na tym samym kodzie: polecenie \kod{assistant} w terminalu oraz aplikację webową w Gradio.
+Całość uruchamia się jednym poleceniem w Dockerze.
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabularx}{\linewidth}{@{}l X l@{}}
+\toprule
+Ocena & Wymaganie i realizacja & Rozdział \\
+\midrule
+3.0 & Ollama i Bielik 11B, czat w konsoli z historią (\kod{assistant talk}), kroki konfiguracji, wyjaśnienie
+      parametrów z eksperymentem & \ref{sec:srodowisko}, \ref{sec:parametry}, \ref{sec:czat-konsola} \\
+3.5 & Wielomodalność: \kod{gemma3:4b} odczytuje tekst ze zdjęcia lub skanu, a Bielik odpowiada na pytanie
+      o obraz (\kod{assistant image}) & \ref{sec:obrazy} \\
+4.0 & Automatyzacja: hurtowe streszczanie i tłumaczenie (PL $\leftrightarrow$ EN) wszystkich plików w folderze
+      (\kod{assistant batch}) & \ref{sec:wsadowo} \\
+4.5 & Rozmowa przez API Ollamy o przesłanych plikach \kod{.txt} z inżynierią promptów, historią i pytaniami
+      uzupełniającymi; zapis raportu \kod{.txt} i wykresu \kod{.svg} (\kod{assistant chat}) & \ref{sec:czat-pliki} \\
+5.0 & RAG: wyszukiwanie paragrafów (BM25, embeddingi \kod{bge-m3}, ranking hybrydowy) i odpowiedź z cytatem
+      \kod{[§3.2]}; porównanie z modelem bez RAG (\kod{assistant ask}, \kod{assistant evaluate}) & \ref{sec:rag}, \ref{sec:ewaluacja} \\
+\bottomrule
+\end{tabularx}
+\caption{Wymagania na oceny i miejsce ich realizacji.}
+\end{table}
+
+Kod jest w repozytorium \url{https://github.com/dawidolko/StudentAssistant-LLM-Python}. Wszystkie liczby
+i przykłady w sprawozdaniu pochodzą z prawdziwych uruchomień, a pliki wynikowe są w katalogu \kod{examples/}.

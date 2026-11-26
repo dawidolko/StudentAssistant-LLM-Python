@@ -1,0 +1,67 @@
+\section{Konfiguracja środowiska}
+\label{sec:srodowisko}
+
+Projekt uruchamiałem na MacBooku Pro M3 Pro z 18~GB pamięci, z Ollamą 0.32.6 uruchomioną natywnie (Metal)
+i aplikacją w Pythonie 3.12. Dokładne wersje bibliotek są przypięte w \kod{requirements.txt}.
+
+\subsection{Docker}
+
+Plik \kod{.tools/docker/docker-compose.yml} ma trzy usługi:
+\begin{itemize}
+  \item \kod{ollama} -- oficjalny obraz \kod{ollama/ollama:0.32.6}, modele trzymane w wolumenie \kod{ollama},
+  \item \kod{models} -- uruchamia się raz, pobiera Bielika, \kod{gemma3:4b} i \kod{bge-m3} i kończy działanie,
+  \item \kod{app} -- obraz z aplikacją (Python 3.12, bez PyTorcha, bo wszystkie modele działają w Ollamie),
+        startuje po pobraniu modeli i wystawia aplikację webową na porcie 7880.
+\end{itemize}
+
+\begin{verbatim}
+docker compose -f .tools/docker/docker-compose.yml up --build
+docker compose -f .tools/docker/docker-compose.yml exec app assistant check
+\end{verbatim}
+
+Na macOS Docker nie ma dostępu do GPU, więc Ollama w kontenerze liczy na procesorze, a Bielik 11B działa wtedy
+bardzo wolno. Dlatego na Macu kontener aplikacji może korzystać z Ollamy zainstalowanej natywnie (zmienna
+\kod{OLLAMA\_HOST} wskazuje na \kod{host.docker.internal}). Skrypt \kod{start.sh} wybiera ten wariant sam,
+a \kod{start.bat} uruchamia cały stos na Windowsie.
+
+\subsection{Python bez Dockera}
+
+\begin{verbatim}
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pip install -e .
+ollama pull hf.co/speakleash/Bielik-11B-v3.0-Instruct-GGUF:Q4_K_M
+ollama pull gemma3:4b
+ollama pull bge-m3
+assistant check
+\end{verbatim}
+
+Bielik nie jest w oficjalnej bibliotece Ollamy, ale Ollama pobiera modele GGUF prosto z Hugging Face, stąd adres
+\kod{hf.co/speakleash/...}. Ustawienia są w dwóch plikach: \kod{config.yaml} (parametry generowania osobno dla
+odpowiedzi, rozmowy i zadań hurtowych, wyszukiwarka, ścieżki) i \kod{.env} (adres Ollamy i nazwy modeli).
+
+\zrzut{code_settings}{Kod: wczytanie ustawień z \kod{config.yaml} i zmiennych środowiskowych.}
+
+\zrzut{check}{Wynik: \kod{assistant check}.}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Rola & Model & Rozmiar & Dlaczego \\
+\midrule
+czat & Bielik 11B v3.0 Instruct (Q4\_K\_M) & 6,7 GB & polski model, dobra polszczyzna \\
+obraz & \kod{gemma3:4b} & 3,3 GB & czyta tekst z obrazów \\
+embeddingi & \kod{bge-m3} & 1,2 GB & wielojęzyczne wektory, także dla polskiego \\
+\bottomrule
+\end{tabular}
+\caption{Modele użyte w projekcie.}
+\end{table}
+
+Klient Ollamy (\kod{llm.py}) ma cztery metody: zwykły czat (z parametrami i opcjonalnym schematem JSON), czat
+strumieniowy, zapytanie z obrazem i embeddingi. Parametr \kod{keep\_alive="30m"} trzyma model w pamięci między
+pytaniami, bo ponowne ładowanie Bielika trwa kilka sekund.
+
+\zrzut{code_llm}{Kod: klient Ollamy (\kod{llm.py}).}

@@ -1,0 +1,72 @@
+\newpage
+\section{Ewaluacja}
+\label{sec:ewaluacja}
+
+Polecenie \kod{assistant evaluate} sprawdza 32 pytania z \kod{data/questions.csv}: 28 dotyczy dokumentów, a 4 pytają
+o rzeczy, których w dokumentach nie ma (bilet MPK, rektor, Erasmus+, telefon do biblioteki). Przy każdym pytaniu
+zapisałem poprawny paragraf i kluczowe fakty (kwoty, terminy, liczby). Sześć pytań jest opisowych i nie powtarza słów
+z paragrafu (,,Zgubiłem legitymację, ile zapłacę za nową?''), żeby wyszukiwarka nie miała zbyt łatwo.
+
+Odpowiedź uznaję za poprawną, gdy zawiera wszystkie kluczowe fakty, po ujednoliceniu zapisu (,,4,5'' i ,,4.5'',
+,,2 900 zł'' i ,,2900 złotych''). Liczę też, czy wskazano właściwy paragraf i czy model odmówił przy pytaniach spoza
+dokumentów.
+
+\subsection{Odpowiedzi}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Wariant & Fakty poprawne & Właściwy § & Odmowa poza zakr. & Odmowa w zakr. & Czas [s] \\
+\midrule
+Bielik bez RAG & 0,393 & -- & 0,250 & 0,000 & 18,4 \\
+Bielik + RAG & \textbf{1,000} & \textbf{1,000} & \textbf{1,000} & 0,000 & 19,2 \\
+\bottomrule
+\end{tabular}
+\caption{Bielik 11B z RAG i bez niego, 32 pytania (\kod{examples/evaluation/}).}
+\end{table}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.85\linewidth]{answers.png}
+  \caption{Poprawne fakty i odmowy przy pytaniach spoza dokumentów.}
+\end{figure}
+
+\subsection{Wyszukiwanie}
+
+\begin{table}[H]
+\centering
+\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+Wyszukiwarka & Recall@1 & Recall@3 & MRR \\
+\midrule
+BM25 & 0,893 & 0,964 & 0,927 \\
+embeddingi \kod{bge-m3} & \textbf{0,964} & 0,964 & \textbf{0,971} \\
+hybryda RRF & 0,893 & \textbf{1,000} & 0,946 \\
+\bottomrule
+\end{tabular}
+\caption{Czy właściwy paragraf jest wśród znalezionych (28 pytań o dokumenty).}
+\end{table}
+
+\subsection{Co z tego wynika}
+
+\begin{itemize}
+  \item \textbf{Bez RAG} Bielik trafił 39\% faktów. To więcej, niż się spodziewałem, ale wynika z danych: część moich
+        wymyślonych wartości to typowe zasady polskich uczelni (2 nieobecności na laboratoriach, 7 dni na
+        usprawiedliwienie, cisza nocna od 22:00), więc model je zgadł. Kwot i terminów charakterystycznych dla tej
+        uczelni (duplikat legitymacji 33~zł, sesja poprawkowa 24 lutego -- 2 marca) nie zgadł ani razu.
+  \item \textbf{Pytania spoza dokumentów} pokazują największą różnicę. Bez RAG model w 3 przypadkach na 4 zmyślił
+        odpowiedź: rektora ,,prof. dr hab. Jan Kowalski'', numer telefonu do biblioteki i liczbę punktów ECTS na
+        Erasmusie. Z RAG odmówił we wszystkich czterech, a jednocześnie nie odmówił przy żadnym pytaniu, na które
+        odpowiedź w dokumentach była.
+  \item \textbf{RAG} dał komplet poprawnych faktów i właściwych paragrafów, prawie bez dodatkowego czasu (19,2 zamiast
+        18,4~s), bo dłuższy prompt rekompensuje krótsza, rzeczowa odpowiedź.
+  \item \textbf{Wyszukiwanie}: embeddingi \kod{bge-m3} najczęściej stawiają właściwy paragraf na pierwszym miejscu,
+        a ranking hybrydowy jako jedyny ma go zawsze w pierwszej trójce. Ponieważ do promptu trafiają 4 paragrafy,
+        domyślną metodą jest hybryda.
+\end{itemize}
+
+Zbiór jest mały i napisałem go sam razem z dokumentami, więc wyniki RAG są raczej optymistyczne. Jedno pytanie
+to ok. 3,6 punktu procentowego.

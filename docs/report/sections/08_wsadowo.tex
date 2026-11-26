@@ -1,0 +1,19 @@
+\newpage
+\section{Przetwarzanie hurtowe (4.0)}
+\label{sec:wsadowo}
+
+Polecenie \kod{assistant batch data/documents} przetwarza wszystkie pliki \kod{.txt} i \kod{.md} z folderu. Dla
+każdego pliku rozpoznaje język (po polskich literach i częstych polskich słowach), pisze streszczenie w 2--4 zdaniach
+i tłumaczy cały plik na drugi język: polski na angielski, angielski na polski. Wyniki trafiają do folderu wyjściowego
+(\kod{nazwa.summary.md}, \kod{nazwa.en.txt} albo \kod{nazwa.pl.md}), a podsumowanie wszystkich plików do
+\kod{summary.csv}. W terminalu widać pasek postępu i tabelę wyników.
+
+\zrzut{code_batch}{Kod: przetworzenie jednego pliku (\kod{batch.py}).}
+
+\zrzut{batch}{Wynik: \kod{assistant batch data/documents -o examples/batch}.}
+
+W przykładowym przebiegu cztery pliki (trzy polskie i jeden angielski) dały cztery streszczenia i cztery
+tłumaczenia (\kod{examples/batch/}). Streszczenia zachowały wszystkie daty i liczby (np. 42 miejsca na Erasmus+,
+rekrutacja od 1 grudnia do 20 stycznia), a tłumaczenia zachowały formatowanie Markdown. Bielik przetłumaczył też
+nazwę uczelni (,,Example Academy''), czego w nazwach własnych lepiej unikać; można to poprawić, dodając do promptu
+listę nazw, których nie wolno tłumaczyć.

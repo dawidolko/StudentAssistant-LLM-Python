@@ -1,0 +1,32 @@
+\section{Krótko o teorii}
+
+\textbf{Bielik} to rodzina polskich modeli językowych zespołu SpeakLeash. Wersja 11B v3.0 Instruct jest dostrojona
+do wykonywania poleceń po polsku. Używam jej w kwantyzacji Q4\_K\_M (plik GGUF, ok. 6,7~GB), czyli z wagami
+zapisanymi na ok. 4 bitach, dzięki czemu model mieści się w pamięci laptopa.
+
+\textbf{Ollama} to serwer, który uruchamia modele lokalnie i udostępnia je przez API HTTP. Aplikacja wysyła listę
+wiadomości (\kod{system}, \kod{user}, \kod{assistant}) i parametry generowania, a w odpowiedzi dostaje tekst.
+
+\textbf{Inżynieria promptów} to dobór tego, co trafia do modelu. W projekcie używam:
+\begin{itemize}
+  \item \textbf{promptu systemowego} z rolą (,,asystent studenta Akademii Przykładowej''), zasadą krótkich
+        odpowiedzi i odpowiadania w języku pytania,
+  \item \textbf{few-shot}, czyli przykładowej pary pytanie -- odpowiedź z poprawnym cytatem,
+  \item \textbf{wymuszonego formatu} JSON (\kod{format} w Ollamie), w którym lista źródeł może zawierać tylko
+        numery paragrafów faktycznie znalezionych,
+  \item \textbf{historii rozmowy}, dzięki której model rozumie pytania uzupełniające (,,a kiedy będą wyniki?'').
+\end{itemize}
+
+\textbf{RAG} (\emph{Retrieval-Augmented Generation}) polega na tym, że przed odpowiedzią wyszukuje się fragmenty
+dokumentów pasujące do pytania i wkleja je do promptu. Model odpowiada wtedy na podstawie tych fragmentów, a nie
+własnej pamięci. Do wyszukiwania używam:
+\begin{itemize}
+  \item \textbf{BM25} -- rankingu leksykalnego z laboratorium 3, który liczy wspólne słowa pytania i paragrafu,
+  \item \textbf{embeddingów} \kod{bge-m3} -- wielojęzycznego modelu, który zamienia tekst na wektor; podobieństwo
+        liczy się jako cosinus kąta między wektorami, więc działa też dla innych słów o tym samym znaczeniu,
+  \item \textbf{rankingu hybrydowego RRF} (\emph{Reciprocal Rank Fusion}), który łączy oba rankingi wzorem
+        $\sum 1/(k + \text{pozycja})$ z $k = 60$.
+\end{itemize}
+
+\textbf{Model wizyjny} (\kod{gemma3:4b}) przyjmuje obraz razem z tekstem polecenia. Używam go tylko do przepisania
+tekstu z obrazu, a odpowiedź pisze Bielik, który lepiej zna język polski.

@@ -1,0 +1,29 @@
+\section{Wnioski i ograniczenia}
+
+\begin{enumerate}
+  \item Bielik 11B w Ollamie dobrze radzi sobie z polskim w każdym zadaniu projektu: czacie, streszczeniach,
+        tłumaczeniach i odpowiedziach z dokumentów.
+  \item RAG zmienia najwięcej przy pytaniach, na które model nie zna odpowiedzi. Bez dokumentów Bielik trafił 39\%
+        faktów i w 3 przypadkach na 4 zmyślił odpowiedź na pytanie spoza dokumentów (rektor, numer telefonu, punkty
+        ECTS na Erasmusie). Z RAG podał wszystkie fakty z właściwym paragrafem i odmówił przy wszystkich pytaniach
+        spoza dokumentów.
+  \item Najważniejsza była kontrola w kodzie, a nie sam prompt: lista dozwolonych źródeł w schemacie JSON
+        i odrzucanie odpowiedzi bez źródła sprawiają, że student nie dostaje pewnie brzmiącej, zmyślonej odpowiedzi.
+  \item \kod{num\_ctx} jest pułapką: przy zbyt małym oknie Ollama po cichu obcina początek promptu, a model odpowiada
+        dalej równie pewnie, tylko błędnie.
+  \item Mały model wizyjny \kod{gemma3:4b} dobrze czyta drukowany tekst, gorzej pismo odręczne, a tabele potrafi
+        przekręcić tak, że odpowiedź jest błędna.
+\end{enumerate}
+
+Ograniczenia:
+\begin{itemize}
+  \item dokumenty i pytania testowe napisałem sam, więc wyniki są raczej optymistyczne; prawdziwy regulamin jest
+        dłuższy i mniej uporządkowany,
+  \item jedna odpowiedź Bielika trwa na moim laptopie kilkanaście--kilkadziesiąt sekund, a w Dockerze na macOS
+        (bez GPU) dużo dłużej,
+  \item w rozmowie o plikach model odpowiedział po polsku na pytanie zadane po angielsku,
+  \item przy tłumaczeniu model tłumaczy też nazwy własne (,,Example Academy'').
+\end{itemize}
+
+Możliwe rozszerzenia: większy model wizyjny albo osobny odczyt tabel, ranking ponownie oceniający paragrafy
+(\emph{reranker}), prawdziwe dokumenty uczelni (za zgodą) i lista nazw, których nie wolno tłumaczyć.

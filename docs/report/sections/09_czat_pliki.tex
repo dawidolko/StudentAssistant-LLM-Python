@@ -1,0 +1,47 @@
+\newpage
+\section{Rozmowa o przesłanych plikach (4.5)}
+\label{sec:czat-pliki}
+
+Polecenie \kod{assistant chat data/documents} (oraz zakładka \emph{Rozmowa o plikach}) pozwala zadawać pytania
+o przesłane pliki tekstowe. Treść plików trafia do promptu systemowego, każdy pod nagłówkiem
+\kod{=== nazwa pliku ===}, razem z instrukcją, żeby przy każdej informacji podać nazwę pliku w nawiasie kwadratowym.
+
+Inżynieria promptów w tym trybie:
+\begin{itemize}
+  \item prompt systemowy z rolą i zasadą odpowiadania tylko na podstawie plików, z przyznaniem się, gdy plików nie
+        wystarcza,
+  \item przykład few-shot z poprawnym cytatem pliku,
+  \item historia rozmowy -- każde pytanie i odpowiedź są dopisywane do listy wiadomości, więc działają pytania
+        uzupełniające,
+  \item okno kontekstu 8192 tokeny i limit długości plików, żeby całość zmieściła się w oknie (rozdział
+        \ref{sec:parametry} pokazuje, co się dzieje, gdy się nie mieści).
+\end{itemize}
+
+Komendy: \kod{/report} zapisuje raport \kod{report.txt} (model, pliki, liczba cytowań każdego pliku, lista pytań),
+\kod{/chart} zapisuje wykres \kod{chart.svg} z liczbą odpowiedzi opartych na każdym pliku, \kod{/save} zapisuje
+rozmowę, a \kod{/exit} kończy rozmowę.
+
+\zrzut{code_chat}{Kod: sesja rozmowy o plikach (\kod{chat.py}).}
+
+\subsection{Przykładowa rozmowa}
+
+Skrypt \kod{scripts/chat\_example.py} zadaje pięć pytań o cztery pliki z \kod{data/documents}; pełny zapis jest
+w \kod{examples/chat/chat\_log.txt}.
+
+\begin{itemize}
+  \item ,,Do kiedy trwa rekrutacja na Erasmus+ i ile miejsc jest na studia za granicą?'' -- od 1 grudnia do
+        20 stycznia, 42 miejsca, z cytatem \kod{[ogloszenie\_rekrutacja\_erasmus.txt]},
+  \item ,,Jaki certyfikat językowy jest potrzebny?'' -- co najmniej B2,
+  \item ,,A kiedy będą wyniki?'' -- do 15 lutego; to pytanie nie mówi, o jakie wyniki chodzi, a model poprawnie
+        odniósł je do rekrutacji z poprzednich pytań,
+  \item ,,Kiedy jest kolokwium z sieci komputerowych i z czego?'' -- 12 stycznia na laboratoriach, z warstw modelu
+        i adresacji, z cytatem notatki z wykładu,
+  \item ,,What should an international student do before classes start?'' -- odpowiedź poprawna merytorycznie,
+        ale po polsku, chociaż prompt każe odpowiadać w języku pytania; polski prompt systemowy ,,przeważył''.
+\end{itemize}
+
+\begin{figure}[H]
+  \centering
+  \includegraphics[width=0.8\linewidth]{chart.png}
+  \caption{Wykres zapisany komendą \kod{/chart}: na którym pliku opierały się odpowiedzi.}
+\end{figure}
