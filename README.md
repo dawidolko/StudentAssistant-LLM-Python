@@ -1,5 +1,7 @@
 <div align="center">
 
+<img src="docs/assets/logo.svg" width="96" alt="Student Assistant LLM logo">
+
 # Asystent studenta
 
 **A Polish student assistant on Bielik 11B that answers from the documents of the university and says which paragraph the answer comes from**
